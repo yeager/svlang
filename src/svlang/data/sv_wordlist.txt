@@ -1,4 +1,4 @@
-# Swedish wordlist extracted from Hunspell sv_SE (LGPL)
+# Swedish wordlist extracted from Hunspell sv_SE (LGPL) #148340 words
 # 148341 words
 aaa
 aachen
@@ -93790,7 +93790,6 @@ pluggvecka
 pluggväg
 pluggämne
 pluggångest
-plugin
 plump
 plumphet
 plumpudding

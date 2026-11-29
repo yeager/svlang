@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 - 2026-11-29
+
+- Flag `plugin`, `plugins`, `plug-in` and `plug-ins` as English in Swedish prose and suggest `insticksmodul` or `insticksmoduler`. Remove `plugin` from the built-in Swedish word list and add regression tests. Technical identifiers and code are still preserved by localization review context.
+
 ## 0.3.0 - 2026-11-16
 
 - Exempt mixed-case technical names with uppercase acronyms, such as `PPPoE`, from the three-identical-consonant warning; add regression coverage.

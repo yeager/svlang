@@ -41,6 +41,20 @@ def test_custom_terms():
     assert hits[0].suggestion == "programmering"
 
 
+def test_plugin_is_flagged_instead_of_accepted_as_swedish():
+    c = SvengelskaChecker()
+    hits = c.check("Aktivera plugin och plug-in.")
+    assert [(h.word.lower(), h.suggestion) for h in hits] == [
+        ("plugin", "insticksmodul"),
+        ("plug-in", "insticksmodul"),
+    ]
+    plural = c.check("Inställningen gäller plugins och plug-ins.")
+    assert [(h.word.lower(), h.suggestion) for h in plural] == [
+        ("plugins", "insticksmoduler"),
+        ("plug-ins", "insticksmoduler"),
+    ]
+
+
 def test_inflected_forms():
     c = SvengelskaChecker()
     # Plural

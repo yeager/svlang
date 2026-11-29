@@ -106,6 +106,10 @@ _ANGLICISMS: dict[str, str] = {
     "outcome": "resultat, utfall",
     "output": None,  # OK in technical context (compiler output, I/O)
     "pain point": "smärtpunkt, problem",
+    "plugin": "insticksmodul",
+    "plugins": "insticksmoduler",
+    "plug-in": "insticksmodul",
+    "plug-ins": "insticksmoduler",
     "performance": "prestanda, resultat",
     "pipeline": None,  # OK in technical context (build pipeline, data pipeline)
     "pitch": "presentation, säljpitch",
