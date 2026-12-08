@@ -183,9 +183,16 @@ def _read_analysis_text(path: Path) -> str:
             continue
         if entry.msgstr:
             targets.append(_po_target_for_analysis(entry.msgid, entry.msgstr))
+        # Gettext plural form 0 corresponds to the singular source; later
+        # forms correspond to msgid_plural. This matters when source strings
+        # use deliberate alignment spaces, since style normalization must use
+        # the matching source form for each translation.
         targets.extend(
-            _po_target_for_analysis(entry.msgid_plural or entry.msgid, value)
-            for value in entry.msgstr_plural.values() if value
+            _po_target_for_analysis(
+                entry.msgid if str(index) == "0" else (entry.msgid_plural or entry.msgid),
+                value,
+            )
+            for index, value in entry.msgstr_plural.items() if value
         )
     # PO entries are independent UI strings.  An explicit sentence boundary
     # prevents a run of labels without punctuation from being reported as one

@@ -17,6 +17,7 @@ Categories:
 from __future__ import annotations
 
 import re
+from bisect import bisect_right
 from dataclasses import dataclass, field
 
 
@@ -332,13 +333,16 @@ class SkrivreglerChecker:
         e = min(len(text), end + 30)
         return text[s:e]
 
-    def _line_number(self, text: str, pos: int) -> int:
-        """Get 1-based line number for a position."""
-        return text[:pos].count('\n') + 1
-
     def check(self, text: str) -> list[SkrivregelIssue]:
         """Find writing rule issues in text."""
         issues: list[SkrivregelIssue] = []
+        # Precompute line starts once. Counting newlines from the start of the
+        # text for every match makes whole-catalog scans quadratic in practice.
+        line_starts = [0]
+        line_starts.extend(m.end() for m in re.finditer(r"\n", text))
+
+        def line_number(pos: int) -> int:
+            return bisect_right(line_starts, pos)
 
         # ── Särskrivning ──
         if self._check_sarskrivning:
@@ -361,7 +365,7 @@ class SkrivreglerChecker:
                         suggestion=correction,
                         context=self._context(text, m.start(), m.end()),
                         position=m.start(),
-                        line=self._line_number(text, m.start()),
+                        line=line_number(m.start()),
                     ))
 
         # ── De/dem ──
@@ -373,7 +377,7 @@ class SkrivreglerChecker:
                     suggestion='"dem" som subjekt → bör vara "de"',
                     context=self._context(text, m.start(), m.end()),
                     position=m.start(),
-                    line=self._line_number(text, m.start()),
+                    line=line_number(m.start()),
                 ))
             
             for m in _DE_INDIRECT_OBJECT.finditer(text):
@@ -383,7 +387,7 @@ class SkrivreglerChecker:
                     suggestion='"de" som indirekt objekt → bör vara "dem"',
                     context=self._context(text, m.start(), m.end()),
                     position=m.start(),
-                    line=self._line_number(text, m.start()),
+                    line=line_number(m.start()),
                 ))
 
         # ── Stavfel ──
@@ -399,7 +403,7 @@ class SkrivreglerChecker:
                         suggestion=correction,
                         context=self._context(text, m.start(), m.end()),
                         position=m.start(),
-                        line=self._line_number(text, m.start()),
+                        line=line_number(m.start()),
                     ))
 
             # Flag likely compound spelling errors without automatically
@@ -408,7 +412,7 @@ class SkrivreglerChecker:
             spans = [m.span() for m in protected.finditer(text)]
             for m in re.finditer(r'\b[a-zåäö]+\b', text, re.IGNORECASE):
                 word = m.group()
-                if word.lower() in STAVFEL or word.isupper() or re.search(r'[A-Z]{3,}', word):
+                if word.lower() in STAVFEL or word.casefold() == "mmm" or word.isupper() or re.search(r'[A-Z]{3,}', word):
                     continue
                 # A path segment such as /config/www/ is code, not a
                 # Swedish word with an accidental triple consonant.
@@ -421,7 +425,7 @@ class SkrivreglerChecker:
                         rule="stavfel", word=word,
                         suggestion="Kontrollera tre lika konsonanter i följd",
                         context=self._context(text, m.start(), m.end()),
-                        position=m.start(), line=self._line_number(text, m.start()),
+                        position=m.start(), line=line_number(m.start()),
                     ))
 
         # ── Interpunktion ──
@@ -476,7 +480,7 @@ class SkrivreglerChecker:
                     suggestion=suggestion,
                     context=self._context(text, m.start(), m.end()),
                     position=m.start(),
-                    line=self._line_number(text, m.start()),
+                    line=line_number(m.start()),
                 ))
 
         if self._check_interpunktion:
@@ -493,7 +497,7 @@ class SkrivreglerChecker:
                     suggestion="Dubbelt mellanslag → enkelt",
                     context=self._context(text, m.start(), m.end()),
                     position=m.start(),
-                    line=self._line_number(text, m.start()),
+                    line=line_number(m.start()),
                 ))
 
         issues.sort(key=lambda i: i.position)

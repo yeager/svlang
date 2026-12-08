@@ -53,6 +53,12 @@ def test_plugin_is_flagged_instead_of_accepted_as_swedish():
         ("plugins", "insticksmoduler"),
         ("plug-ins", "insticksmoduler"),
     ]
+    compounds = c.check("Pluginhanteraren och webbläsarpluginen i pluginmodulen är fel.")
+    assert [h.word.lower() for h in compounds] == [
+        "pluginhanteraren", "webbläsarpluginen", "pluginmodulen",
+    ]
+    assert all(h.suggestion == "insticksmodul" for h in compounds)
+    assert not c.check("Använd EditorPlugin som basklass.")
 
 
 def test_inflected_forms():

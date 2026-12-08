@@ -207,6 +207,11 @@ class SvengelskaChecker:
             return low
         if low in self._SWEDISH_FALSE_POSITIVES:
             return None
+        # English ``plugin`` is not Swedish, including in lowercase Swedish
+        # compounds. Preserve CamelCase Godot/API identifiers such as
+        # ``EditorPlugin``; those are code names, not Swedish words.
+        if "plugin" in low and not re.search(r"[a-z][A-Z]", word):
+            return "plugin"
         for suffix in self._SUFFIXES:
             if low.endswith(suffix) and len(low) > len(suffix) + 2:
                 stem = low[:-len(suffix)]
