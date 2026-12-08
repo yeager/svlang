@@ -25,6 +25,17 @@ def test_no_false_positives():
     assert len(hits) == 0  # Both are accepted Swedish
 
 
+def test_native_address_genitives_and_product_names_are_not_flagged():
+    c = SvengelskaChecker()
+    assert c.check("Adressens typ anges här.") == []
+    assert c.check("Spritt ljus färdas genom dimman.") == []
+    assert c.check('Exempelutskriften är "Hello from the Godot Editor!".') == []
+    assert c.check(
+        "BiDI and Font Features, Accessibility Insights, Inno Setup, "
+        "Visual Studio Community and Arm Performance Studio are product or project names."
+    ) == []
+
+
 def test_case_insensitive():
     c = SvengelskaChecker()
     hits = c.check("FEEDBACK från teamet")
@@ -95,6 +106,18 @@ def test_common_godot_anglicisms_are_not_silently_accepted():
         "lightmapping", "in-betweening", "vertices", "global illumination",
     }
     assert c.check("EditorPlugin and AssetLib are Godot API names.") == []
+
+
+def test_tween_terms_do_not_match_between_and_preserve_api_class_names():
+    c = SvengelskaChecker()
+    assert [(h.word, h.suggestion) for h in c.check("Comparison between two values.")] == [
+        ("between", "mellan"),
+    ]
+    assert [(h.word, h.suggestion) for h in c.check("The term in-betweening is English.")] == [
+        ("in-betweening", "animering mellan nyckelbilder"),
+    ]
+    assert c.check("Tweenern avslutas automatiskt.")[0].suggestion == "interpoleringsobjektet"
+    assert c.check("Tween, Tweener and CallbackTweener are API classes.") == []
 
 
 def test_inflected_forms():

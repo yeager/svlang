@@ -127,10 +127,15 @@ _ANGLICISMS: dict[str, str] = {
     "spritebilder": "2D-bilder",
     "spritebildens": "2D-bildens",
     "tween": "interpolering",
+    "tweener": "interpoleringsobjekt",
+    "tweeners": "interpoleringsobjekt",
+    "tweenern": "interpoleringsobjektet",
+    "tweenerna": "interpoleringsobjekten",
     "mesh": "nät",
     "meshes": "nät",
     "mesh-based": "nätbaserad",
     "global illumination": "global belysning",
+    "between": "mellan",
     "in-betweening": "animering mellan nyckelbilder",
     "betweening": "animering mellan nyckelbilder",
     "lightmap": "ljuskarta",
@@ -205,7 +210,9 @@ class SvengelskaChecker:
         # HTML tag nouns must not match the verb "tagga".
         "tagg", "taggen", "taggens", "taggar", "taggars", "taggarna", "taggarnas",
         # Native noun forms of "adress" must not match anglicism "adressera".
-        "adress", "adressen", "adresser", "adresserna", "adressers",
+        "adress", "adressen", "adressens", "adresser", "adresserna", "adressers",
+        # Native adjective/adverb form meaning scattered, not the noun "sprite".
+        "spritt",
     }
 
     _SUFFIXES = (
@@ -258,6 +265,8 @@ class SvengelskaChecker:
         if ("sprite" in low or "sprit" in low) and not re.search(r"[a-z][A-Z]", word):
             return "sprite"
         if "tween" in low and not re.search(r"[a-z][A-Z]", word):
+            if low.startswith("between"):
+                return None
             return "tween"
         # Godot geometry terminology. CamelCase engine class names such as
         # MeshInstance3D, ArrayMesh, and NavigationMesh are API identifiers.
@@ -281,6 +290,30 @@ class SvengelskaChecker:
         """Find anglicisms in text."""
         hits = []
         seen_positions: set[int] = set()
+        seen_spans: list[tuple[int, int]] = []
+        # Preserve branded product/project names as names, not Swedish prose.
+        protected_phrases = (
+            r"\bBiDI and Font Features\b",
+            r"\bAccessibility Insights\b",
+            r"\bInno Setup\b",
+            r"\bArm Performance Studio\b",
+            r"\bVisual Studio Community\b",
+            r"\bHello from the Godot Editor\b",
+        )
+        protected_spans = [
+            match.span()
+            for phrase in protected_phrases
+            for match in re.finditer(phrase, text, re.IGNORECASE)
+        ]
+        def inside_protected_phrase(start, end):
+            return any(a <= start and end <= b for a, b in protected_spans)
+        godot_api_names = {
+            "Sprite", "Sprite2D", "Sprite3D", "SpriteFrames",
+            "AnimatedSprite2D", "AnimatedSprite3D", "Tween", "Tweener",
+            "CallbackTweener", "IntervalTweener", "MethodTweener",
+            "PropertyTweener", "SubtweenTweener", "AwaitTweener",
+            "meshoptimizer", "Flameshot", "VERTEX", "Mesh3D",
+        }
         # Flags are literal program syntax, including words such as backup and
         # feature. Keep them intact while still checking the surrounding prose.
         options = [m.span() for m in re.finditer(r'(?<![\w-])--?[A-Za-z][A-Za-z0-9_-]*', text)]
@@ -291,9 +324,13 @@ class SvengelskaChecker:
 
         # First pass: exact pattern matches
         for m in self._pattern.finditer(text):
-            if inside_option(m.start(), m.end()):
+            if inside_option(m.start(), m.end()) or inside_protected_phrase(m.start(), m.end()):
                 continue
             word = m.group(0)
+            if word in godot_api_names:
+                continue
+            if any(start < m.end() and m.start() < end for start, end in seen_spans):
+                continue
             key = word.lower()
             suggestion = self._terms.get(key, "")
             if not suggestion:
@@ -307,12 +344,18 @@ class SvengelskaChecker:
                     context=context, position=m.start(),
                 ))
                 seen_positions.add(m.start())
+                seen_spans.append(m.span())
 
         # Second pass: check inflected forms (word boundaries)
         for m in re.finditer(r'\b(\w+)\b', text):
-            if m.start() in seen_positions or inside_option(m.start(), m.end()):
+            if (m.start() in seen_positions or inside_option(m.start(), m.end())
+                    or inside_protected_phrase(m.start(), m.end())
+                    or any(start <= m.start() < end for start, end in seen_spans)):
                 continue
-            stem = self._stem_match(m.group(0))
+            word = m.group(0)
+            if word in godot_api_names:
+                continue
+            stem = self._stem_match(word)
             if stem:
                 suggestion = self._terms[stem]
                 start = max(0, m.start() - 30)
