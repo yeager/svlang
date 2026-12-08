@@ -61,6 +61,42 @@ def test_plugin_is_flagged_instead_of_accepted_as_swedish():
     assert not c.check("Använd EditorPlugin som basklass.")
 
 
+def test_godot_graphics_anglicisms_are_flagged_but_api_names_are_preserved():
+    c = SvengelskaChecker()
+    hits = c.check(
+        "Spritens rotation påverkar spritebilder och tween-sekvensen. "
+        "Använd bildark för sprite sheets."
+    )
+    assert {h.word.lower() for h in hits} >= {
+        "spritens", "spritebilder", "tween", "sprite sheets",
+    }
+    assert c.check("Sprite2D, AnimatedSprite2D och SpriteFrames är API-namn.") == []
+
+
+def test_godot_mesh_and_illumination_terms_are_flagged_but_api_names_are_preserved():
+    c = SvengelskaChecker()
+    hits = c.check("Meshes behöver global illumination och ett navigeringsmesh.")
+    assert {h.word.lower() for h in hits} == {
+        "meshes", "global illumination", "navigeringsmesh",
+    }
+    assert c.check(
+        "MeshInstance3D, MultiMesh, NavigationMesh, CSGMesh3D och meshoptimizer är namn."
+    ) == []
+
+
+def test_common_godot_anglicisms_are_not_silently_accepted():
+    c = SvengelskaChecker()
+    hits = c.check(
+        "The community reviews assets in the editor. Blend shapes, skinning, "
+        "lightmapping, in-betweening and vertices use global illumination."
+    )
+    assert {h.word.lower() for h in hits} >= {
+        "community", "assets", "editor", "blend shapes", "skinning",
+        "lightmapping", "in-betweening", "vertices", "global illumination",
+    }
+    assert c.check("EditorPlugin and AssetLib are Godot API names.") == []
+
+
 def test_inflected_forms():
     c = SvengelskaChecker()
     # Plural

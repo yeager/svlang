@@ -110,6 +110,44 @@ _ANGLICISMS: dict[str, str] = {
     "plugins": "insticksmoduler",
     "plug-in": "insticksmodul",
     "plug-ins": "insticksmoduler",
+    # Godot graphics terms: retain API identifiers in CamelCase, but require
+    # Swedish wording in ordinary prose.
+    "sprite": "2D-bild",
+    "sprites": "2D-bilder",
+    "sprite sheet": "bildark",
+    "sprite sheets": "bildark",
+    "spritesheet": "bildark",
+    "spritesheets": "bildark",
+    "sprit": "2D-bild",
+    "spriten": "2D-bilden",
+    "spritens": "2D-bildens",
+    "spritar": "2D-bilder",
+    "spriternas": "2D-bildernas",
+    "spritebild": "2D-bild",
+    "spritebilder": "2D-bilder",
+    "spritebildens": "2D-bildens",
+    "tween": "interpolering",
+    "mesh": "nät",
+    "meshes": "nät",
+    "mesh-based": "nätbaserad",
+    "global illumination": "global belysning",
+    "in-betweening": "animering mellan nyckelbilder",
+    "betweening": "animering mellan nyckelbilder",
+    "lightmap": "ljuskarta",
+    "lightmaps": "ljuskartor",
+    "lightmapping": "ljusmappning",
+    "skinning": "skelettdeformering",
+    "blend shape": "blandningsform",
+    "blend shapes": "blandningsformer",
+    "vertex": "hörnpunkt",
+    "vertices": "hörnpunkter",
+    "vertexes": "hörnpunkter",
+    "community": "gemenskap",
+    "communities": "gemenskaper",
+    "editor": "redigerare",
+    "editors": "redigerare",
+    "asset": "tillgång",
+    "assets": "tillgångar",
     "performance": "prestanda, resultat",
     "pipeline": None,  # OK in technical context (build pipeline, data pipeline)
     "pitch": "presentation, säljpitch",
@@ -212,6 +250,22 @@ class SvengelskaChecker:
         # ``EditorPlugin``; those are code names, not Swedish words.
         if "plugin" in low and not re.search(r"[a-z][A-Z]", word):
             return "plugin"
+        # These Godot concepts are translated in prose; CamelCase API names
+        # such as Sprite2D and SpriteFrames remain identifiers.
+        if word in {"Sprite", "Sprite2D", "Sprite3D", "SpriteFrames",
+                    "AnimatedSprite2D", "AnimatedSprite3D"}:
+            return None
+        if ("sprite" in low or "sprit" in low) and not re.search(r"[a-z][A-Z]", word):
+            return "sprite"
+        if "tween" in low and not re.search(r"[a-z][A-Z]", word):
+            return "tween"
+        # Godot geometry terminology. CamelCase engine class names such as
+        # MeshInstance3D, ArrayMesh, and NavigationMesh are API identifiers.
+        if low == "meshoptimizer" or "_" in word:
+            return None
+        if ("mesh" in low and not re.search(r"[a-z][A-Z]", word)
+                and not re.search(r"[A-Z]{2,}[A-Z][a-z]", word)):
+            return "mesh"
         for suffix in self._SUFFIXES:
             if low.endswith(suffix) and len(low) > len(suffix) + 2:
                 stem = low[:-len(suffix)]

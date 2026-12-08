@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 - 2026-12-08
+
+- Flag Godot graphics terms such as `sprite`, `tween`, `mesh`, `lightmap`, `skinning`, and `vertex` in Swedish prose, with reviewed Swedish suggestions; preserve CamelCase engine/API identifiers.
+- Flag `community`, `editor`, and `asset` as English words in Swedish prose and suggest `gemenskap`, `redigerare`, and `tillgång`.
+- Add regression tests for the new vocabulary and identifier exemptions.
+
 ## 0.3.1 - 2026-11-29
 
 - Flag `plugin`, `plugins`, `plug-in` and `plug-ins` as English in Swedish prose and suggest `insticksmodul` or `insticksmoduler`. Remove `plugin` from the built-in Swedish word list and add regression tests. Technical identifiers and code are still preserved by localization review context.
