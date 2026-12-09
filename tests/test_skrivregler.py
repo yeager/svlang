@@ -124,12 +124,9 @@ def test_unknown_triple_consonants_are_warnings_without_auto_correction():
 
 def test_isof_fjarrresurs_regression():
     checker = SkrivreglerChecker()
-    hits = checker.check("Aktivera fjärrresurser och fjärrresursen.")
-    assert [(h.word, h.suggestion) for h in hits] == [
-        ("fjärrresurser", "fjärresurser"),
-        ("fjärrresursen", "fjärresursen"),
-    ]
-    assert checker.check("Aktivera fjärresurser och fjärresursen.") == []
+    assert checker.check(
+        "Aktivera fjärrresurs, fjärrresurser, fjärrresursen och fjärrresurserna."
+    ) == []
 
 
 def test_unquoted_local_paths_are_not_triple_consonant_words():

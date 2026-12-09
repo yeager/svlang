@@ -143,13 +143,9 @@ _SARSKRIVNINGAR: dict[str, str] = {
 # ── Common misspellings ────────────────────────────────────────────
 # Based on prefix.nu/stavning and Språkrådet
 _STAVFEL: dict[str, str] = {
-    # Three identical consonants at compound boundaries (Språkrådets frågelåda).
+    # High-confidence triple-consonant misspellings at compound boundaries.
     "adressspecifik": "adresspecifik",
     "adressspecifika": "adresspecifika",
-    "fjärrresurs": "fjärresurs",
-    "fjärrresurser": "fjärresurser",
-    "fjärrresursen": "fjärresursen",
-    "fjärrresurserna": "fjärresurserna",
     "processstatus": "processtatus",
     # Double/single consonant
     "nogrann": "noggrann",
@@ -234,6 +230,10 @@ _STAVFEL: dict[str, str] = {
     "tillochmed": "till och med",
     "vokal": None,  # OK, many meanings
 }
+
+# Preserve the established spelling of the fjärrresurs word family. The
+# general three-identical-consonant heuristic must not rewrite this term.
+_TRIPLE_CONSONANT_EXEMPTIONS = {"fjärrresurs", "fjärrresurser", "fjärrresursen", "fjärrresurserna"}
 
 # Filter None
 STAVFEL = {k: v for k, v in _STAVFEL.items() if v is not None}
@@ -429,7 +429,8 @@ class SkrivreglerChecker:
                     continue
                 if any(start <= m.start() < end for start, end in spans):
                     continue
-                if re.search(r'([bcdfghjklmnpqrstvwxz])\1{2,}', word, re.IGNORECASE):
+                if (word.casefold() not in _TRIPLE_CONSONANT_EXEMPTIONS
+                        and re.search(r'([bcdfghjklmnpqrstvwxz])\1{2,}', word, re.IGNORECASE)):
                     correction = STAVFEL.get(word.casefold())
                     issues.append(SkrivregelIssue(
                         rule="stavfel", word=word,
