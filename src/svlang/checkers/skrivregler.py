@@ -146,6 +146,10 @@ _STAVFEL: dict[str, str] = {
     # Three identical consonants at compound boundaries (Språkrådets frågelåda).
     "adressspecifik": "adresspecifik",
     "adressspecifika": "adresspecifika",
+    "fjärrresurs": "fjärresurs",
+    "fjärrresurser": "fjärresurser",
+    "fjärrresursen": "fjärresursen",
+    "fjärrresurserna": "fjärresurserna",
     "processstatus": "processtatus",
     # Double/single consonant
     "nogrann": "noggrann",
@@ -414,6 +418,11 @@ class SkrivreglerChecker:
                 word = m.group()
                 if word.lower() in STAVFEL or word.casefold() == "mmm" or word.isupper() or re.search(r'[A-Z]{3,}', word):
                     continue
+                # Mixed-case protocol/product names such as PPPoE are not
+                # Swedish compounds. Preserve the acronym exemption without
+                # exempting ordinary title-cased compounds.
+                if re.fullmatch(r'[A-Z]{2,}[a-z][A-Za-z0-9]*', word):
+                    continue
                 # A path segment such as /config/www/ is code, not a
                 # Swedish word with an accidental triple consonant.
                 if text[m.start() - 1:m.start()] == "/" and text[m.end():m.end() + 1] == "/":
@@ -421,9 +430,10 @@ class SkrivreglerChecker:
                 if any(start <= m.start() < end for start, end in spans):
                     continue
                 if re.search(r'([bcdfghjklmnpqrstvwxz])\1{2,}', word, re.IGNORECASE):
+                    correction = STAVFEL.get(word.casefold())
                     issues.append(SkrivregelIssue(
                         rule="stavfel", word=word,
-                        suggestion=(
+                        suggestion=correction or (
                             "Stryk en av de tre lika konsonanterna eller använd "
                             "bindestreck mellan sammansättningsleden"
                         ),

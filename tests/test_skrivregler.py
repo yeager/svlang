@@ -116,10 +116,20 @@ def test_unknown_triple_consonants_are_warnings_without_auto_correction():
     checker = SkrivreglerChecker()
     hits = checker.check("Visa upppil och ägggula.")
     assert [(h.word, h.suggestion) for h in hits] == [
-        ("upppil", "Kontrollera tre lika konsonanter i följd"),
-        ("ägggula", "Kontrollera tre lika konsonanter i följd"),
+        ("upppil", "Stryk en av de tre lika konsonanterna eller använd bindestreck mellan sammansättningsleden"),
+        ("ägggula", "Stryk en av de tre lika konsonanterna eller använd bindestreck mellan sammansättningsleden"),
     ]
     assert checker.check("Visa uppil, äggula och glass-skål. https://www.example.org PPP PPPoE {ppp}") == []
+
+
+def test_isof_fjarrresurs_regression():
+    checker = SkrivreglerChecker()
+    hits = checker.check("Aktivera fjärrresurser och fjärrresursen.")
+    assert [(h.word, h.suggestion) for h in hits] == [
+        ("fjärrresurser", "fjärresurser"),
+        ("fjärrresursen", "fjärresursen"),
+    ]
+    assert checker.check("Aktivera fjärresurser och fjärresursen.") == []
 
 
 def test_unquoted_local_paths_are_not_triple_consonant_words():
