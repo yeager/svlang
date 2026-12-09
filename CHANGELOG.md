@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Ignore Transifex/XLIFF code placeholders and protected URLs or technical standard names in anglicism checks.
+- Accept valid `fjärr-` compounds such as `fjärrresurser` in triple-consonant checks.
+
 - Treat `skipa` as established Swedish rather than an anglicism; it is valid in phrases such as `skipa rättvisa`.
 
 ## 0.3.2 - 2026-12-08

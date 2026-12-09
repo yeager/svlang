@@ -421,6 +421,11 @@ class SkrivreglerChecker:
                 if any(start <= m.start() < end for start, end in spans):
                     continue
                 if re.search(r'([bcdfghjklmnpqrstvwxz])\1{2,}', word, re.IGNORECASE):
+                    # Swedish compounds with ``fjärr-`` retain all letters
+                    # when the second element begins with r: fjärrradio,
+                    # fjärrresurs. The triple r crosses the morpheme boundary.
+                    if word.casefold().startswith("fjärrr"):
+                        continue
                     issues.append(SkrivregelIssue(
                         rule="stavfel", word=word,
                         suggestion="Kontrollera tre lika konsonanter i följd",

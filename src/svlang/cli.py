@@ -49,6 +49,10 @@ def _po_target_for_analysis(source: str, translation: str) -> str:
         # file, but exclude it from prose typography checks.
         if "%%" in source_line:
             target_line = target_line.replace("%%", "procent")
+        # XLIFF/Transifex placeholders carry source-code expressions in
+        # equiv-text (for example ``${item.name}``). They are not translated
+        # prose and must not trigger anglicism or spelling suggestions.
+        target_line = re.sub(r"<x\b[^>]*/>", " ", target_line)
         if re.search(r"[ \t]+[.;?]", source_line):
             target_line = re.sub(r"[ \t]+(?=[.;?])", "", target_line)
         # Diagnostics and expression strings can use colon-separated machine
