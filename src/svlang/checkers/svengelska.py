@@ -306,6 +306,14 @@ class SvengelskaChecker:
             for phrase in protected_phrases
             for match in re.finditer(phrase, text, re.IGNORECASE)
         ]
+        # URLs and named technical standards are identifiers, not Swedish
+        # prose (for example ``/assets/widget.js`` and ``Digital Asset Links``).
+        protected_spans.extend(
+            match.span() for match in re.finditer(r"https?://[^\s<>]+", text, re.IGNORECASE)
+        )
+        protected_spans.extend(
+            match.span() for match in re.finditer(r"\bDigital Asset Links\b", text, re.IGNORECASE)
+        )
         def inside_protected_phrase(start, end):
             return any(a <= start and end <= b for a, b in protected_spans)
         godot_api_names = {
