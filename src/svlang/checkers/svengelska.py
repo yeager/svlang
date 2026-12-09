@@ -18,7 +18,7 @@ class Anglicism:
 
 # Common anglicisms with Swedish alternatives.
 # Based on Språkrådet recommendations and common translation pitfalls.
-_ANGLICISMS: dict[str, str] = {
+_ANGLICISMS: dict[str, str | None] = {
     # Verbs
     "implementera": None,  # OK — established in technical Swedish
     "initiera": None,  # OK — established in technical Swedish
@@ -53,7 +53,8 @@ _ANGLICISMS: dict[str, str] = {
     "reviewera": "granska",
     "scrolla": "bläddra, rulla",
     "toggla": "växla",
-    "skipa": "hoppa över",
+    # Established Swedish verb (e.g. "skipa rättvisa"); not an anglicism.
+    "skipa": None,
     "sparka av": "starta, dra igång",
     "streama": "strömma, sända",
     "swipa": "svepa",

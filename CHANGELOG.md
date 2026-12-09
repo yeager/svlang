@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Treat `skipa` as established Swedish rather than an anglicism; it is valid in phrases such as `skipa rättvisa`.
+
 ## 0.3.2 - 2026-12-08
 
 - Flag Godot graphics terms such as `sprite`, `tween`, `mesh`, `lightmap`, `skinning`, and `vertex` in Swedish prose, with reviewed Swedish suggestions; preserve CamelCase engine/API identifiers.
