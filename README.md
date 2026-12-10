@@ -206,14 +206,19 @@ Synonymdata bygger på [Swesaurus från Språkbanken](https://spraakbanken.se/en
 utgiven under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
 Den medföljande datamängden är importerad från Swesaurus-versionen
 2017-09-19. Den innehåller 26 413 direkta, betydelsekopplade relationer av
-typen `syn` mellan 13 440 lexikala enheter. En enhet är ett uppslagsord, inte
-nödvändigtvis ett unikt ord: samma ord kan förekomma i flera betydelser.
+typen `syn` mellan 13 440 lexikala enheter. Det motsvarar 24 909 unika
+ordpar; flera relationer kan gälla samma ordpar i olika betydelser eller från
+olika källor. En lexikal enhet är ett ord i en viss betydelse, inte nödvändigtvis
+ett unikt ord: samma ord kan förekomma i flera betydelser. Uppgifterna beskriver
+den importerade filen, inte hela det svenska ordförrådet.
 Källkod, källans gradvärde och betydelse-ID:n följer med varje förslag.
 Gradvärdet är inte en sannolikhet och förslagen är kandidater, inte en garanti
 att orden passar i sammanhanget. Kommandot ersätter aldrig ord automatiskt.
 
 Uppdatera ordlistan med `python scripts/import_swesaurus.py`; skriptet hämtar
-originalet från Språkbanken och skriver ut dess SHA-256 i datamaterialet.
+originalet från Språkbanken och skriver ut dess SHA-256 i datamaterialet. För
+att importera en redan hämtad fil används
+`python scripts/import_swesaurus.py --input swesaurus.xml`.
 
 ## Utveckling
 
