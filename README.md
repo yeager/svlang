@@ -21,6 +21,11 @@ heuristisk kontroll av hur naturlig en mening verkar. Verktyget ger snabb
 - `natural` ger heuristiska signaler om formuleringar som kan behöva ses över.
 - `synonyms` söker bland drygt 13 000 lexikala enheter i Språkbankens Swesaurus
   och visar källbelagda synonymkandidater med källor, betydelser och gradvärden.
+- `svengelska` (även `sv`) och `check` hittar möjliga svengelska uttryck.
+- `consistency` jämför återkommande översättningar i PO- och Qt TS-kataloger.
+- `compound` föreslår möjliga särskrivningar av sammansatta ord.
+- `lookup` söker svenska uppslagsord i Folkets lexikon (svenska–engelska).
+- `lix` räknar ut LIX-värdet för en text.
 
 ## Installation
 
@@ -109,6 +114,15 @@ svlang synonyms glad --limit 50 --min-degree 80
 svlang --json synonyms glad
 ```
 
+Fler kommandon:
+```bash
+svlang svengelska --file translations.po
+svlang consistency --file translations.po
+svlang compound --text "användar gränssnitt"
+svlang lookup hus
+svlang lix --file text.txt
+```
+
 Synonymförslagen kommer från Swesaurus, ett svenskt semantiskt lexikon med
 betydelseberoende och ibland ungefärliga samband. `degree` och källkoder visas
 från datakällan; gradvärdet är inte en sannolikhet. Kontrollera alltid om ordet
@@ -127,6 +141,12 @@ man svlang
 saknas i frekvenslistan markeras. Om `hunspell` och dess `sv_SE`-ordlista är
 installerade kontrolleras även böjda former där. Utan dem fungerar de
 medföljande lexikonen fortfarande, men den morfologiska täckningen är mindre.
+
+För PO-, Qt TS-, JSON- och Fluent-kataloger kontrolleras översättningarna;
+källsträngar och nycklar används inte som svensk måltext. TypeScript- och TSX-
+stöd kräver tilläggsberoendena som installeras med `pip install
+'svlang[typescript]'`. Fluent-filer kräver paketet `fluent.syntax`, som ingår i
+standardinstallationens beroenden.
 
 Frekvenslistan är en uppskattning byggd av vanliga ord och en ordlista, inte
 uppmätta korpusfrekvenser. `freq` visar bara förekomst i den listan;
@@ -229,6 +249,12 @@ word-list and Hunspell-backed spelling signals, `freq` for frequency lookups,
 signals. PO, Qt TS, JSON, Fluent, TypeScript and TSX resources are analyzed
 using translated or user-visible text, excluding identifiers and code syntax.
 Run `svlang skrivregler --style-guide` for the complete policy.
+
+Other commands include `svengelska` for possible anglicisms, `consistency` for
+repeated translations in PO and Qt TS catalogs, `compound` for possible split
+compound words, `lookup` for Swedish-English dictionary entries, and `lix` for
+the LIX readability index. TypeScript and TSX parsing needs the optional
+`typescript` extra. Fluent support uses the `fluent.syntax` dependency.
 
 Use it with l10n-lint, hunspell-sv, swedish-foss-terminology and swedish-tm.
 Automatic checks cover punctuation spacing, Swedish quotation marks,
