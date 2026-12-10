@@ -549,6 +549,41 @@ def _cmd_lookup(args):
     return 0 if result.found else 1
 
 
+def _cmd_synonyms(args):
+    """Look up contextual synonym candidates from Swesaurus."""
+    from svlang.checkers.synonyms import SwedishSynonyms
+
+    lexicon = SwedishSynonyms()
+    results = lexicon.lookup(args.word, limit=args.limit, min_degree=args.min_degree)
+    if args.json:
+        _output({
+            "query": args.word,
+            "source": "Swesaurus / Språkbanken (CC-BY-4.0)",
+            "note": "Betydelseberoende och ibland ungefärliga förslag; kontrollera sammanhanget. Gradvärdet är källans värde, inte en sannolikhet.",
+            "results": [
+                {
+                    "word": item.word,
+                    "evidence": [
+                        {"source": source, "degree": degree}
+                        for source, degree in item.evidence
+                    ],
+                    "sense_pairs": [list(pair) for pair in item.sense_pairs],
+                }
+                for item in results
+            ],
+        }, as_json=True)
+    elif not args.quiet:
+        if not results:
+            print(f"Inga synonymförslag hittades för «{args.word}».")
+        else:
+            print(f"Möjliga synonymer till «{args.word}» (kontrollera sammanhanget):")
+            for item in results:
+                evidence = ", ".join(f"{source} ({degree})" for source, degree in item.evidence)
+                print(f"  {item.word}  [källor och gradvärden: {evidence}]")
+            print("Källa: Swesaurus / Språkbanken, CC-BY-4.0. Synonymer kan vara betydelse- och sammanhangsberoende.")
+    return 0 if results else 1
+
+
 def _cmd_check(args):
     """Comprehensive text analysis."""
     from svlang.checkers.frequency import SwedishFrequency
@@ -835,6 +870,13 @@ def main(argv: list[str] | None = None):
     p_look.add_argument("--search", "-s", action="store_true", help=_("Search prefix"))
     p_look.add_argument("--limit", "-n", type=int, default=20, help=_("Max results"))
     p_look.set_defaults(func=_cmd_lookup)
+
+    # synonym candidates
+    p_syn = sub.add_parser("synonyms", aliases=["syn", "synonymer"], help=_("Find Swedish synonym candidates"))
+    p_syn.add_argument("word", help=_("Swedish word to look up"))
+    p_syn.add_argument("--limit", "-n", type=int, default=20, help=_("Maximum number of candidates"))
+    p_syn.add_argument("--min-degree", type=int, default=0, help=_("Minimum source degree (not a probability)"))
+    p_syn.set_defaults(func=_cmd_synonyms)
 
     # check (comprehensive analysis)
     p_check = sub.add_parser("check", help=_("Comprehensive text analysis"))

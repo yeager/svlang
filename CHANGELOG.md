@@ -6,6 +6,10 @@
 - Apply ISOF’s rule for three identical consonants and preserve the reviewed `fjärrresurs` word family as an explicit exception.
 
 - Treat `skipa` as established Swedish rather than an anglicism; it is valid in phrases such as `skipa rättvisa`.
+- Add a Swesaurus-backed `synonyms` command with direct synonym relations,
+  preserved source codes, source degree values, and sense identifiers. The
+  imported data is attributed under CC-BY-4.0; output is explicitly described
+  as context-dependent candidates.
 
 ## 0.3.2 - 2026-12-08
 

@@ -30,6 +30,26 @@ Show application info (name, version, author, license) and exit.
 \fB\-V\fR, \fB\-\-version\fR
 Show version number and exit.
 .SH COMMANDS
+.SS synonyms (aliases: syn, synonymer)
+Find candidate Swedish synonyms in the Swesaurus lexical database.
+Results are sense-dependent suggestions, not guaranteed substitutions.
+.TP
+.I WORD
+Swedish word to look up.
+.TP
+.B \-n, \-\-limit N
+Maximum number of candidates. Default: 20.
+.TP
+.B \-\-min-degree N
+Minimum source degree value. The value is not a probability.
+.PP
+Example:
+.RS
+.nf
+svlang synonyms glad
+  lycklig  [degree 100; source: ...]
+.fi
+.RE
 .SS svengelska (alias: sv)
 Detect anglicisms (svengelska) in Swedish text. Checks for common
 English loanwords and suggests Swedish alternatives.

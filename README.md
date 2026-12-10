@@ -1,6 +1,6 @@
 # svlang
 
-[![Version](https://img.shields.io/badge/version-0.3.0-blue)](https://github.com/yeager/svlang/releases/tag/v0.3.0)
+[![Version](https://img.shields.io/badge/version-0.3.2-blue)](https://github.com/yeager/svlang/releases/tag/v0.3.2)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Python](https://img.shields.io/badge/python-3.10+-blue)
 
@@ -19,6 +19,8 @@ heuristisk kontroll av hur naturlig en mening verkar. Verktyget ger snabb
 - `freq` visar förekomst i den uppskattade frekvenslistan.
 - `skrivregler` hittar vanliga formella skrivregelavvikelser.
 - `natural` ger heuristiska signaler om formuleringar som kan behöva ses över.
+- `synonyms` söker bland drygt 13 000 lexikala enheter i Språkbankens Swesaurus
+  och visar källbelagda synonymkandidater med källor, betydelser och gradvärden.
 
 ## Installation
 
@@ -31,7 +33,7 @@ sudo dnf install svlang
 
 ### Aktuell version
 
-[Version 0.3.0](https://github.com/yeager/svlang/releases/tag/v0.3.0) innehåller
+[Version 0.3.2](https://github.com/yeager/svlang/releases/tag/v0.3.2) innehåller
 versionsanteckningar och den annoterade Git-taggen. Installera via `pip` eller
 från källkod enligt anvisningarna nedan. APT- och RPM-kataloger kan ligga efter
 den senaste GitHub-versionen.
@@ -82,6 +84,19 @@ Kontrollera språklig naturlighet (heuristik, inte en fullständig grammatikkont
 svlang natural --text "Det här är en svensk mening."
 ```
 
+Hitta synonymer och alternativa ord:
+```bash
+svlang synonyms glad
+svlang synonyms glad --limit 50 --min-degree 80
+svlang --json synonyms glad
+```
+
+Synonymförslagen kommer från Swesaurus, ett svenskt semantiskt lexikon med
+betydelseberoende och ibland ungefärliga samband. `degree` och källkoder visas
+från datakällan; gradvärdet är inte en sannolikhet. Kontrollera alltid om ordet
+passar den aktuella betydelsen, tonen och meningen. Verktyget byter aldrig ut
+ord automatiskt.
+
 Visa hjälp och alla alternativ:
 ```bash
 svlang --help
@@ -131,6 +146,19 @@ SAOB](https://svenska.se/), [TEPA](https://termipankki.fi/tepa/sv/),
 och [ISOF:s vägledning om fackspråk och terminologi](https://www.isof.se/svenska-spraket/facksprak-och-terminologi).
 De används som referenskällor. svlang samlar inte in eller återdistribuerar deras innehåll.
 
+Synonymdata bygger på [Swesaurus från Språkbanken](https://spraakbanken.se/en/resources/swesaurus),
+utgiven under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
+Språkbanken anger att Swesaurus-versionen från 2017-09-19 omfattar 15 010
+lexikala poster och bygger på bland annat SALDO, Synlex och Wiktionary.
+svlang tar endast med direkta
+relationer som källan märker `syn`; den inlästa 2017-versionen innehåller
+26 413 betydelsekopplade relationer för 13 440 lexikala enheter. Källkod,
+gradvärde och betydelse-ID:n följer med varje förslag. Det är källbelagda
+kandidater, inte en garanti att orden passar alla sammanhang.
+
+Uppdatera ordlistan med `python scripts/import_swesaurus.py`; skriptet hämtar
+originalet från Språkbanken och skriver ut dess SHA-256 i datamaterialet.
+
 ## Utveckling
 
 ```bash
@@ -152,6 +180,8 @@ Bidrag välkomnas!
 
 - **0.3.0**: Läser svenska målsträngar ur TypeScript och TSX med Tree-sitter
   och behåller stödet för Qt Linguist-kataloger med ändelsen `.ts`.
+- **Unreleased**: Lägger till Swesaurus-baserad synonymuppslagning med källor,
+  sense-ID:n och gradvärden; tar bara med direkta synonymrelationer.
 
 - **0.2.9**: Tolkar den dokumenterade CLI-metavariabeln `?` utan falsk interpunktionsvarning.
 
