@@ -19,8 +19,8 @@ heuristisk kontroll av hur naturlig en mening verkar. Verktyget ger snabb
 - `freq` visar förekomst i den uppskattade frekvenslistan.
 - `skrivregler` hittar vanliga formella skrivregelavvikelser.
 - `natural` ger heuristiska signaler om formuleringar som kan behöva ses över.
-- `synonyms` söker bland drygt 13 000 lexikala enheter i Språkbankens Swesaurus
-  och visar källbelagda synonymkandidater med källor, betydelser och gradvärden.
+- `synonyms` söker i den medföljande Swesaurus-datan och visar källbelagda
+  synonymkandidater med betydelser och gradvärden.
 - `svengelska` (även `sv`) och `check` hittar möjliga svengelska uttryck.
 - `consistency` jämför återkommande översättningar i PO- och Qt TS-kataloger.
 - `compound` föreslår möjliga särskrivningar av sammansatta ord.
@@ -186,13 +186,13 @@ De används som referenskällor. svlang samlar inte in eller återdistribuerar d
 
 Synonymdata bygger på [Swesaurus från Språkbanken](https://spraakbanken.se/en/resources/swesaurus),
 utgiven under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
-Språkbanken anger att Swesaurus-versionen från 2017-09-19 omfattar 15 010
-lexikala poster och bygger på bland annat SALDO, Synlex och Wiktionary.
-svlang tar endast med direkta
-relationer som källan märker `syn`; den inlästa 2017-versionen innehåller
-26 413 betydelsekopplade relationer för 13 440 lexikala enheter. Källkod,
-gradvärde och betydelse-ID:n följer med varje förslag. Det är källbelagda
-kandidater, inte en garanti att orden passar alla sammanhang.
+Den medföljande datamängden är importerad från Swesaurus-versionen
+2017-09-19. Den innehåller 26 413 direkta, betydelsekopplade relationer av
+typen `syn` mellan 13 440 lexikala enheter. En enhet är ett uppslagsord, inte
+nödvändigtvis ett unikt ord: samma ord kan förekomma i flera betydelser.
+Källkod, källans gradvärde och betydelse-ID:n följer med varje förslag.
+Gradvärdet är inte en sannolikhet och förslagen är kandidater, inte en garanti
+att orden passar i sammanhanget. Kommandot ersätter aldrig ord automatiskt.
 
 Uppdatera ordlistan med `python scripts/import_swesaurus.py`; skriptet hämtar
 originalet från Språkbanken och skriver ut dess SHA-256 i datamaterialet.
