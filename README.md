@@ -37,28 +37,9 @@ Installera eller uppgradera från PyPI:
 python -m pip install --upgrade svlang
 ```
 
-### Debian/Ubuntu
-
-Installera Debianpaketet från den
-[senaste GitHub-utgåvan](https://github.com/yeager/svlang/releases/latest).
-Öppna utgåvan och hämta dess `.deb`-fil, och installera sedan filen:
-
-```bash
-sudo apt install ./svlang_<version>_all.deb
-```
-
-### Fedora/RHEL
-
-Lägg till RPM-förrådet och installera paketet:
-
-```bash
-sudo dnf config-manager addrepo --from-repofile=https://yeager.github.io/rpm-repo/yeager.repo
-sudo dnf makecache
-sudo dnf install svlang
-```
-
-APT- och RPM-förråden publiceras separat från PyPI och GitHub-utgåvorna.
-Kontrollera paketversionen i respektive förråd om du installerar därifrån.
+PyPI-paketet är den dokumenterade installationsmetoden. Se
+[GitHub-utgåvorna](https://github.com/yeager/svlang/releases) för källkod och
+versionsinformation.
 
 ## Bygg från källkod
 
@@ -80,10 +61,13 @@ TypeScript-resurser kan granskas direkt. svlang läser strängar ur vanliga
 över kommentarer, nycklar och annan kodsyntax. Qt Linguist-filer med ändelsen
 `.ts` känns igen som XML-kataloger och granskas från sina översättningar.
 Installera TypeScript-tillägget när du behöver analysera TypeScript- eller
-TSX-källkod:
+TSX-källkod. Stavningskontrollen använder också Hunspell när både programmet
+och den svenska `sv_SE`-ordlistan finns installerade; det är ett valfritt
+systemberoende:
 
 ```bash
 pip install 'svlang[typescript]'
+# Valfritt: installera Hunspell och dess sv_SE-ordlista via systemets pakethanterare.
 svlang skrivregler --file src/locales/sv.ts
 svlang check --file src/components/Settings.tsx
 ```
