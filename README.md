@@ -117,11 +117,18 @@ svlang --json synonyms glad
 Fler kommandon:
 ```bash
 svlang svengelska --file translations.po
-svlang consistency --file translations.po
-svlang compound --text "användar gränssnitt"
+svlang consistency translations.po other-translations.po
+svlang compound "användar gränssnitt"
 svlang lookup hus
+svlang lookup --reverse computer
+svlang lookup --search över --limit 50
 svlang lix --file text.txt
 ```
+
+`consistency` jämför återkommande källsträngar i flera PO- eller Qt TS-filer.
+`lookup` söker i Folkets lexikon; använd `--reverse` för engelska till svenska
+och `--search` för prefixsökning. `compound` undersöker om ett särskrivet
+uttryck kan vara ett sammansatt ord.
 
 Synonymförslagen kommer från Swesaurus, ett svenskt semantiskt lexikon med
 betydelseberoende och ibland ungefärliga samband. `degree` och källkoder visas
