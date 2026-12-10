@@ -114,6 +114,23 @@ svlang synonyms glad --limit 50 --min-degree 80
 svlang --json synonyms glad
 ```
 
+`synonyms` kan också köras som `syn` eller `synonymer`. `--limit` begränsar
+antalet förslag (standard: 20), och `--min-degree` filtrerar på Swesaurus
+källans gradvärde (standard: 0). Exempelvis ger `--min-degree 80` bara
+kandidater vars högsta registrerade gradvärde är minst 80. Värdet är inte en
+sannolikhet eller ett mått på hur väl ordet passar i en viss mening.
+
+Med `--json` får varje förslag källor, gradvärden och kopplade betydelse-ID:n,
+vilket kan vara användbart i skript:
+
+```bash
+svlang --json synonyms glad --limit 2
+```
+
+Resultaten är direkta, betydelsekopplade kandidater från Swesaurus; verktyget
+utökar inte automatiskt sökningen genom kedjor av synonymer och ändrar aldrig
+text. Granska betydelse, ton och sammanhang innan du väljer ett alternativ.
+
 Fler kommandon:
 ```bash
 svlang svengelska --file translations.po
