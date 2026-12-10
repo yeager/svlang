@@ -24,6 +24,17 @@ heuristisk kontroll av hur naturlig en mening verkar. Verktyget ger snabb
 
 ## Installation
 
+### Debian/Ubuntu
+
+Installera Debianpaketet från den senaste
+[GitHub-utgåvan](https://github.com/yeager/svlang/releases/latest). För version
+0.3.2:
+
+```bash
+curl -LO https://github.com/yeager/svlang/releases/download/v0.3.2/svlang_0.3.2-1_all.deb
+sudo apt install ./svlang_0.3.2-1_all.deb
+```
+
 ### Fedora/RHEL
 ```bash
 sudo dnf config-manager addrepo --from-repofile=https://yeager.github.io/rpm-repo/yeager.repo
@@ -217,8 +228,7 @@ word-list and Hunspell-backed spelling signals, `freq` for frequency lookups,
 `skrivregler` for mechanical style checks, and `natural` for heuristic wording
 signals. PO, Qt TS, JSON, Fluent, TypeScript and TSX resources are analyzed
 using translated or user-visible text, excluding identifiers and code syntax.
-Run `svlang skrivregler
---style-guide` for the complete policy.
+Run `svlang skrivregler --style-guide` for the complete policy.
 
 Use it with l10n-lint, hunspell-sv, swedish-foss-terminology and swedish-tm.
 Automatic checks cover punctuation spacing, Swedish quotation marks,
