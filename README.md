@@ -29,42 +29,36 @@ heuristisk kontroll av hur naturlig en mening verkar. Verktyget ger snabb
 
 ## Installation
 
-### Debian/Ubuntu
+### pip
 
-Installera Debianpaketet från den senaste
-[GitHub-utgåvan](https://github.com/yeager/svlang/releases/latest). För version
-0.3.2:
+Installera eller uppgradera från PyPI:
 
 ```bash
-curl -LO https://github.com/yeager/svlang/releases/download/v0.3.2/svlang_0.3.2-1_all.deb
-sudo apt install ./svlang_0.3.2-1_all.deb
+python -m pip install --upgrade svlang
+```
+
+### Debian/Ubuntu
+
+Installera Debianpaketet från den
+[senaste GitHub-utgåvan](https://github.com/yeager/svlang/releases/latest).
+Öppna utgåvan och hämta dess `.deb`-fil, och installera sedan filen:
+
+```bash
+sudo apt install ./svlang_<version>_all.deb
 ```
 
 ### Fedora/RHEL
+
+Lägg till RPM-förrådet och installera paketet:
+
 ```bash
 sudo dnf config-manager addrepo --from-repofile=https://yeager.github.io/rpm-repo/yeager.repo
 sudo dnf makecache
 sudo dnf install svlang
 ```
 
-### Senaste utgåva
-
-[svlang 0.3.2](https://github.com/yeager/svlang/releases/tag/v0.3.2) är den
-senaste utgåvan. Den lägger bland annat till Swesaurus-baserad synonymuppslagning
-och förbättrar stavnings- och svengelskkontrollerna. GitHub-utgåvan innehåller
-också Debianpaketet
-[`svlang_0.3.2-1_all.deb`](https://github.com/yeager/svlang/releases/download/v0.3.2/svlang_0.3.2-1_all.deb).
-
-PyPI och GitHub-utgåvan uppdateras när en version släpps. APT- och RPM-förråden
-publiceras separat och kan därför ha en äldre version. Kontrollera paketversionen
-i respektive förråd om du installerar med `apt` eller `dnf`.
-
-### pip
-```bash
-pip install svlang
-```
-
-Uppgradera en befintlig installation med `pip install --upgrade svlang`.
+APT- och RPM-förråden publiceras separat från PyPI och GitHub-utgåvorna.
+Kontrollera paketversionen i respektive förråd om du installerar därifrån.
 
 ## Bygg från källkod
 
