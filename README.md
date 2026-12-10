@@ -178,10 +178,10 @@ Bidrag välkomnas!
 
 ## Changelog
 
-- **0.3.0**: Läser svenska målsträngar ur TypeScript och TSX med Tree-sitter
-  och behåller stödet för Qt Linguist-kataloger med ändelsen `.ts`.
-- **Unreleased**: Lägger till Swesaurus-baserad synonymuppslagning med källor,
-  sense-ID:n och gradvärden; tar bara med direkta synonymrelationer.
+- **0.3.2**: Lägger till Swesaurus-baserad synonymuppslagning med källor,
+  betydelse-ID:n och gradvärden; förbättrar svengelska- och stavningsregler.
+- **0.3.1**: Markerar `plugin` som svengelska och föreslår `insticksmodul`.
+- **0.3.0**: Läser svenska målsträngar ur TypeScript och TSX samt Qt Linguist.
 
 - **0.2.9**: Tolkar den dokumenterade CLI-metavariabeln `?` utan falsk interpunktionsvarning.
 

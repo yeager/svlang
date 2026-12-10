@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.2 - 2026-12-10
 
 - Ignore Transifex/XLIFF code placeholders and protected URLs or technical standard names in anglicism checks.
 - Apply ISOF’s rule for three identical consonants and preserve the reviewed `fjärrresurs` word family as an explicit exception.
@@ -10,8 +10,6 @@
   preserved source codes, source degree values, and sense identifiers. The
   imported data is attributed under CC-BY-4.0; output is explicitly described
   as context-dependent candidates.
-
-## 0.3.2 - 2026-12-08
 
 - Flag Godot graphics terms such as `sprite`, `tween`, `mesh`, `lightmap`, `skinning`, and `vertex` in Swedish prose, with reviewed Swedish suggestions; preserve CamelCase engine/API identifiers.
 - Flag `community`, `editor`, and `asset` as English words in Swedish prose and suggest `gemenskap`, `redigerare`, and `tillgång`.
