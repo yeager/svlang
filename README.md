@@ -31,17 +31,24 @@ sudo dnf makecache
 sudo dnf install svlang
 ```
 
-### Aktuell version
+### Senaste utgåva
 
-[Version 0.3.2](https://github.com/yeager/svlang/releases/tag/v0.3.2) innehåller
-versionsanteckningar och den annoterade Git-taggen. Installera via `pip` eller
-från källkod enligt anvisningarna nedan. APT- och RPM-kataloger kan ligga efter
-den senaste GitHub-versionen.
+[svlang 0.3.2](https://github.com/yeager/svlang/releases/tag/v0.3.2) är den
+senaste utgåvan. Den lägger bland annat till Swesaurus-baserad synonymuppslagning
+och förbättrar stavnings- och svengelskkontrollerna. GitHub-utgåvan innehåller
+också Debianpaketet
+[`svlang_0.3.2-1_all.deb`](https://github.com/yeager/svlang/releases/download/v0.3.2/svlang_0.3.2-1_all.deb).
+
+PyPI och GitHub-utgåvan uppdateras när en version släpps. APT- och RPM-förråden
+publiceras separat och kan därför ha en äldre version. Kontrollera paketversionen
+i respektive förråd om du installerar med `apt` eller `dnf`.
 
 ### pip
 ```bash
 pip install svlang
 ```
+
+Uppgradera en befintlig installation med `pip install --upgrade svlang`.
 
 ## Bygg från källkod
 
