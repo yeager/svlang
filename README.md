@@ -259,9 +259,13 @@ Run `svlang skrivregler --style-guide` for the complete policy.
 
 Other commands include `svengelska` for possible anglicisms, `consistency` for
 repeated translations in PO and Qt TS catalogs, `compound` for possible split
-compound words, `lookup` for Swedish-English dictionary entries, and `lix` for
-the LIX readability index. TypeScript and TSX parsing needs the optional
-`typescript` extra. Fluent support uses the `fluent.syntax` dependency.
+compound words, `lookup` for Swedish-English dictionary entries, `synonyms` for
+Swesaurus-based synonym candidates, and `lix` for the LIX readability index.
+Synonym results retain their source, sense identifiers and source degree
+values. They are context-dependent suggestions, not confidence scores, and
+svlang never replaces words automatically. TypeScript and TSX parsing needs
+the optional `typescript` extra. Fluent support uses the `fluent.syntax`
+dependency.
 
 Use it with l10n-lint, hunspell-sv, swedish-foss-terminology and swedish-tm.
 Automatic checks cover punctuation spacing, Swedish quotation marks,
