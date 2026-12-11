@@ -205,7 +205,7 @@ regler som alltid måste granskas manuellt, exempelvis tilltal, betydelse,
 register och tvetydiga termer. En text före `|` i en Crowdin-nyckel är
 kontextmetadata och får inte läcka in i den synliga svenska översättningen.
 
-## Terminologikällor
+## Synonymdata och terminologikällor
 
 För IT-terminologi använder svlangs projektriktlinjer [Computer Swedens
 IT-ord](https://it-ord.computersweden.se/) som första referenskälla. För annan
@@ -228,7 +228,13 @@ Källkod, källans gradvärde och betydelse-ID:n följer med varje förslag.
 Gradvärdet är inte en sannolikhet och förslagen är kandidater, inte en garanti
 att orden passar i sammanhanget. Kommandot ersätter aldrig ord automatiskt.
 
-Uppdatera ordlistan med `python scripts/import_swesaurus.py`; skriptet hämtar
+Det paketerade underlaget kommer från Swesaurus-ögonblicksbilden 2017-09-19.
+Källfilens SHA-256 är
+`0848bb8cb760654ac1953c1a792e4ebfbfd251b88dc551e06a9cff82ac67a27e4`.
+Detta identifierar den importerade källfilen, inte hela Swesaurus eller alla
+svenska synonymer.
+
+Uppdatera underlaget med `python scripts/import_swesaurus.py`; skriptet hämtar
 originalet från Språkbanken och skriver ut dess SHA-256 i datamaterialet. Det
 behåller endast direkta relationer märkta `syn`, tar bort ömsesidiga dubbletter
 och kopplar relationerna via Swesaurus betydelse-ID:n. Kontrollera diffen och
