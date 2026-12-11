@@ -153,6 +153,25 @@ svlang lix --file text.txt
 och `--search` för prefixsökning. `compound` undersöker om ett särskrivet
 uttryck kan vara ett sammansatt ord.
 
+## Kommandon i korthet
+
+| Kommando | Exempel | Användning |
+| --- | --- | --- |
+| `check` | `svlang check --file translations.po` | Stavningssignaler och möjliga svengelska uttryck i text eller översättningsfiler. |
+| `svengelska` | `svlang svengelska --file translations.po` | Sök efter möjliga engelska uttryck i svensk text. |
+| `skrivregler` | `svlang skrivregler --file translations.po` | Kontrollera mekaniska skrivregler; `--style-guide` visar hela policyn. |
+| `consistency` | `svlang consistency a.po b.po` | Jämför översättningar av återkommande källsträngar. |
+| `synonyms` | `svlang synonyms glad --limit 20` | Hitta betydelsekopplade synonymkandidater från Swesaurus. |
+| `lookup` | `svlang lookup hus` | Slå upp svenska ord i Folkets lexikon; `--reverse` söker engelska till svenska. |
+| `freq` | `svlang freq ovanligt` | Visa om ordet finns i den uppskattade frekvenslistan. |
+| `natural` | `svlang natural --text "Det här är en mening."` | Visa heuristiska signaler om formuleringar som kan behöva ses över. |
+| `compound` | `svlang compound "användar gränssnitt"` | Undersök om ett särskrivet uttryck kan vara ett sammansatt ord. |
+| `lix` | `svlang lix --file text.txt` | Beräkna textens LIX-värde. |
+
+Kommandona skriver resultat till terminalen och ändrar inte översättningsfiler.
+Använd `svlang --help` eller `svlang <kommando> --help` för alla tillgängliga
+flaggor och alternativ.
+
 Synonymförslagen kommer från Swesaurus, ett svenskt semantiskt lexikon med
 betydelseberoende och ibland ungefärliga samband. `degree` och källkoder visas
 från datakällan; gradvärdet är inte en sannolikhet. Kontrollera alltid om ordet
