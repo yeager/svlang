@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3 - 2026-12-11
+
+- Mask interpolation placeholders in PO analysis so code variable names do not trigger Swedish spelling or anglicism warnings.
+- Document the Swesaurus-backed synonym command in the English README reference.
+
 ## 0.3.2 - 2026-12-10
 
 - Ignore Transifex/XLIFF code placeholders and protected URLs or technical standard names in anglicism checks.

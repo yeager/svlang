@@ -22,6 +22,17 @@ except AttributeError:
     pass
 _ = gettext.gettext
 
+# Interpolation syntax is code, not translatable prose. Mask common printf,
+# Qt, Python, JavaScript and Transifex placeholders in PO analysis copies so
+# names such as ``item`` or ``name`` do not trigger Swedish spelling and
+# anglicism warnings. Placeholder integrity is checked separately by the
+# localization-format tools.
+_PO_ANALYSIS_PLACEHOLDER_RE = re.compile(
+    r"%(?:\{\s*[^{}]+\s*\}|\d+\$[@A-Za-z]|\([^)]+\)[#0\- +]*(?:\d+)?(?:\.\d+)?[A-Za-z]|L?\d+|[A-Za-z])"
+    r"|\$\{[^{}]+\}|\{\{[^{}]+\}\}|\{\$[^{}]+\}"
+    r"|(?<!\{)\{[A-Za-z_][\w .-]*\}(?!\})"
+)
+
 
 def _po_target_for_analysis(source: str, translation: str) -> str:
     """Remove source-defined terminal alignment from a PO target.
@@ -49,6 +60,10 @@ def _po_target_for_analysis(source: str, translation: str) -> str:
         # file, but exclude it from prose typography checks.
         if "%%" in source_line:
             target_line = target_line.replace("%%", "procent")
+        # Keep interpolation values out of linguistic analysis. They remain
+        # unchanged in the PO catalog and are validated by format checks.
+        if _PO_ANALYSIS_PLACEHOLDER_RE.search(source_line):
+            target_line = _PO_ANALYSIS_PLACEHOLDER_RE.sub("värde", target_line)
         # XLIFF/Transifex placeholders carry source-code expressions in
         # equiv-text (for example ``${item.name}``). They are not translated
         # prose and must not trigger anglicism or spelling suggestions.

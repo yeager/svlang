@@ -1,6 +1,6 @@
 # svlang
 
-[![Version](https://img.shields.io/badge/version-0.3.2-blue)](https://github.com/yeager/svlang/releases/tag/v0.3.2)
+[![Version](https://img.shields.io/badge/version-0.3.3-blue)](https://github.com/yeager/svlang/releases/tag/v0.3.3)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Python](https://img.shields.io/badge/python-3.10+-blue)
 
@@ -223,6 +223,7 @@ Bidrag välkomnas!
 
 ## Changelog
 
+- **0.3.3**: Ignorerar kodplatshållare i språkgranskning av PO-filer och dokumenterar synonymkommandot även i den engelska referensen.
 - **0.3.2**: Lägger till Swesaurus-baserad synonymuppslagning med källor,
   betydelse-ID:n och gradvärden; förbättrar svengelska- och stavningsregler.
 - **0.3.1**: Markerar `plugin` som svengelska och föreslår `insticksmodul`.
