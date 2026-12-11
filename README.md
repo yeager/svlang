@@ -60,10 +60,11 @@ TypeScript-resurser kan granskas direkt. svlang läser strängar ur vanliga
 översättningsfunktioner, översättningsobjekt och synlig TSX-text, och hoppar
 över kommentarer, nycklar och annan kodsyntax. Qt Linguist-filer med ändelsen
 `.ts` känns igen som XML-kataloger och granskas från sina översättningar.
-Installera TypeScript-tillägget när du behöver analysera TypeScript- eller
-TSX-källkod. Stavningskontrollen använder också Hunspell när både programmet
-och den svenska `sv_SE`-ordlistan finns installerade; det är ett valfritt
-systemberoende:
+Analys av TypeScript- och TSX-källkod kräver TypeScript-tillägget. Installera
+det innan du kör exemplen på `.ts`- eller `.tsx`-källkod. Qt Linguist-`.ts`
+filer behöver inte tillägget. Stavningskontrollen använder också Hunspell när
+både programmet och den svenska `sv_SE`-ordlistan finns installerade; det är
+ett valfritt systemberoende:
 
 ```bash
 pip install 'svlang[typescript]'
@@ -105,9 +106,11 @@ vilket kan vara användbart i skript:
 svlang --json synonyms glad --limit 2
 ```
 
-Resultaten är direkta, betydelsekopplade kandidater från Swesaurus; verktyget
-utökar inte automatiskt sökningen genom kedjor av synonymer och ändrar aldrig
-text. Granska betydelse, ton och sammanhang innan du väljer ett alternativ.
+Resultaten är direkta, betydelsekopplade kandidater från Swesaurus. Varje
+kandidat visar vilka källor som stöder relationen och deras gradvärden; med
+`--json` visas även betydelseparen. Verktyget utökar inte sökningen genom
+synonymkedjor och ändrar aldrig text. Granska betydelse, ton och sammanhang
+innan du väljer ett alternativ.
 
 Fler kommandon:
 ```bash
@@ -134,6 +137,7 @@ ord automatiskt.
 Visa hjälp och alla alternativ:
 ```bash
 svlang --help
+svlang synonyms --help
 man svlang
 ```
 
