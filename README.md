@@ -187,10 +187,10 @@ man svlang
 
 ## Begränsningar och stavningskontroll
 
-`check` kontrollerar båda de medföljande svenska lexikonen innan ett ord som
+`check` kontrollerar båda de medföljande svenska ordlistorna innan ett ord som
 saknas i frekvenslistan markeras. Om `hunspell` och dess `sv_SE`-ordlista är
 installerade kontrolleras även böjda former där. Utan dem fungerar de
-medföljande lexikonen fortfarande, men den morfologiska täckningen är mindre.
+medföljande ordlistorna fortfarande, men den morfologiska täckningen är mindre.
 
 För PO-, Qt TS-, JSON- och Fluent-kataloger kontrolleras översättningarna;
 källsträngar och nycklar används inte som svensk måltext. TypeScript- och TSX-
@@ -281,8 +281,8 @@ Bidrag välkomnas!
 
 ## Changelog
 
-- **0.3.3**: Ignorerar kodplatshållare i språkgranskning av PO-filer och dokumenterar synonymkommandot även i den engelska referensen.
 - **0.3.4**: Förtydligar installation, CLI-användning och synonymdokumentation.
+- **0.3.3**: Ignorerar kodplatshållare i språkgranskning av PO-filer och dokumenterar synonymkommandot även i den engelska referensen.
 - **0.3.2**: Lägger till Swesaurus-baserad synonymuppslagning med källor,
   betydelse-ID:n och gradvärden; förbättrar svengelska- och stavningsregler.
 - **0.3.1**: Markerar `plugin` som svengelska och föreslår `insticksmodul`.
