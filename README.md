@@ -246,6 +246,11 @@ den importerade filen, inte hela det svenska ordförrådet.
 Källkod, källans gradvärde och betydelse-ID:n följer med varje förslag.
 Gradvärdet är inte en sannolikhet och förslagen är kandidater, inte en garanti
 att orden passar i sammanhanget. Kommandot ersätter aldrig ord automatiskt.
+Materialet är en fryst källögonblicksbild, inte en löpande uppdaterad eller
+fullständigt verifierad synonymordbok. Saknade ord och relationer ska därför
+inte tolkas som att de saknar svenska synonymer. Kontrollera alltid kandidater
+mot en aktuell ordbok eller terminologikälla innan de läggs till i en
+översättning.
 
 Det paketerade underlaget kommer från Swesaurus-ögonblicksbilden 2017-09-19.
 Källfilens SHA-256 är
@@ -333,6 +338,10 @@ covering 13,440 lexical entries (24,909 unique word pairs). This describes the
 snapshot only; it is not a complete inventory of Swedish synonyms. See
 [Synonymdata och terminologikällor](#synonymdata-och-terminologikällor) for the
 source, license, checksum and update procedure.
+It is a frozen source snapshot, not a continuously updated or fully verified
+synonym dictionary; missing entries do not mean that no Swedish synonym
+exists. Check candidates against current dictionaries or terminology sources
+before using them in a translation.
 
 Use it with l10n-lint, hunspell-sv, swedish-foss-terminology and swedish-tm.
 Automatic checks cover punctuation spacing, Swedish quotation marks,
