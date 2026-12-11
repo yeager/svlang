@@ -119,8 +119,10 @@ svlang --json synonyms glad
 `synonyms` kan också köras som `syn` eller `synonymer`. `--limit` begränsar
 antalet förslag (standard: 20), och `--min-degree` filtrerar på Swesaurus
 källans gradvärde (standard: 0). Exempelvis ger `--min-degree 80` bara
-kandidater vars högsta registrerade gradvärde är minst 80. Värdet är inte en
-sannolikhet eller ett mått på hur väl ordet passar i en viss mening.
+kandidater vars högsta registrerade gradvärde är minst 80. Kandidaterna sorteras
+efter högsta gradvärde och därefter alfabetiskt; `--limit` tillämpas efter
+filtrering och sortering. Värdet är inte en sannolikhet eller ett mått på hur
+väl ordet passar i en viss mening.
 
 Med `--json` får varje förslag källor, gradvärden och kopplade betydelse-ID:n,
 vilket kan vara användbart i skript:
@@ -227,9 +229,11 @@ Gradvärdet är inte en sannolikhet och förslagen är kandidater, inte en garan
 att orden passar i sammanhanget. Kommandot ersätter aldrig ord automatiskt.
 
 Uppdatera ordlistan med `python scripts/import_swesaurus.py`; skriptet hämtar
-originalet från Språkbanken och skriver ut dess SHA-256 i datamaterialet. För
-att importera en redan hämtad fil används
-`python scripts/import_swesaurus.py --input swesaurus.xml`.
+originalet från Språkbanken och skriver ut dess SHA-256 i datamaterialet. Det
+behåller endast direkta relationer märkta `syn`, tar bort ömsesidiga dubbletter
+och kopplar relationerna via Swesaurus betydelse-ID:n. Kontrollera diffen och
+kör testerna innan en uppdaterad datafil publiceras. För att importera en redan
+hämtad fil används `python scripts/import_swesaurus.py --input swesaurus.xml`.
 
 ## Utveckling
 
