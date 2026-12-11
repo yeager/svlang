@@ -237,7 +237,9 @@ Tester simulerar tillgänglig och otillgänglig Hunspell. Systemordlistor krävs
 
 Översättningar hanteras på Transifex: https://app.transifex.com/danielnylander/svlang/
 
-Språk som stöds: svenska, danska, tyska, spanska, finska, franska, italienska, norskt bokmål, nederländska, polska och portugisiska (Brasilien)
+svlang granskar svensk text. Kommandoradsgränssnittet är för närvarande
+översatt till svenska; projektet har ännu inte översättningar till de övriga
+språken.
 
 Bidrag välkomnas!
 
