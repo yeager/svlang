@@ -46,7 +46,14 @@ versionsinformation.
 ```bash
 git clone https://github.com/yeager/svlang
 cd svlang
-pip install -e .
+python -m pip install -e '.[dev]'
+```
+
+Om du även ska analysera TypeScript- eller TSX-källkod installerar du
+TypeScript-tillägget separat:
+
+```bash
+python -m pip install -e '.[dev,typescript]'
 ```
 
 ## Snabbstart
@@ -235,7 +242,7 @@ Tester simulerar tillgänglig och otillgänglig Hunspell. Systemordlistor krävs
 
 ## Översättning
 
-Översättningar hanteras på Transifex: https://app.transifex.com/danielnylander/svlang/
+Översättningar hanteras på [Transifex](https://app.transifex.com/danielnylander/svlang/).
 
 svlang granskar svensk text. Kommandoradsgränssnittet är för närvarande
 översatt till svenska; projektet har ännu inte översättningar till de övriga
