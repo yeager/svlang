@@ -49,12 +49,28 @@ cd svlang
 pip install -e .
 ```
 
-## Användning
+## Snabbstart
 
-Kontrollera svensk text:
+Installera paketet och kontrollera sedan en textfil:
+
 ```bash
+python -m pip install --upgrade svlang
 svlang check --file text.txt
 ```
+
+CLI-kommandot heter `svlang`; paketet har ingen `python -m svlang`-startpunkt.
+För en översättningskatalog kan samma fil granskas med flera kompletterande
+kommandon:
+
+```bash
+svlang check --file translations.po
+svlang svengelska --file translations.po
+svlang skrivregler --file translations.po
+```
+
+Kommandona ger automatiska signaler. De avgör inte om översättningen återger
+källans betydelse eller passar i gränssnittet; varje flaggad sträng behöver
+bedömas i sitt sammanhang.
 
 TypeScript-resurser kan granskas direkt. svlang läser strängar ur vanliga
 översättningsfunktioner, översättningsobjekt och synlig TSX-text, och hoppar
@@ -112,7 +128,7 @@ kandidat visar vilka källor som stöder relationen och deras gradvärden; med
 synonymkedjor och ändrar aldrig text. Granska betydelse, ton och sammanhang
 innan du väljer ett alternativ.
 
-Fler kommandon:
+Övriga kommandon:
 ```bash
 svlang svengelska --file translations.po
 svlang consistency translations.po other-translations.po
@@ -141,7 +157,7 @@ svlang synonyms --help
 man svlang
 ```
 
-## Frekvens och stavningskontroll
+## Begränsningar och stavningskontroll
 
 `check` kontrollerar båda de medföljande svenska lexikonen innan ett ord som
 saknas i frekvenslistan markeras. Om `hunspell` och dess `sv_SE`-ordlista är
