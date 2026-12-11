@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4 - 2026-12-11
+
+- Förtydliga README med installations-, CLI- och synonymdokumentation.
+
 ## 0.3.3 - 2026-12-11
 
 - Mask interpolation placeholders in PO analysis so code variable names do not trigger Swedish spelling or anglicism warnings.
