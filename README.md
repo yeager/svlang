@@ -327,6 +327,13 @@ svlang never replaces words automatically. TypeScript and TSX parsing needs
 the optional `typescript` extra. Fluent support uses the `fluent.syntax`
 dependency.
 
+The bundled synonym data is a filtered snapshot of Språkbanken's Swesaurus
+from 2017-09-19. It contains 26,413 direct, sense-linked synonym relations
+covering 13,440 lexical entries (24,909 unique word pairs). This describes the
+snapshot only; it is not a complete inventory of Swedish synonyms. See
+[Synonymdata och terminologikällor](#synonymdata-och-terminologikällor) for the
+source, license, checksum and update procedure.
+
 Use it with l10n-lint, hunspell-sv, swedish-foss-terminology and swedish-tm.
 Automatic checks cover punctuation spacing, Swedish quotation marks,
 percentages, digit grouping and numeric ranges. A single ellipsis character is
