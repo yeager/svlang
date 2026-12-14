@@ -314,6 +314,15 @@ class SvengelskaChecker:
         protected_spans.extend(
             match.span() for match in re.finditer(r"\bDigital Asset Links\b", text, re.IGNORECASE)
         )
+        # 0 A.D. manuals and other localization catalogs sometimes show the
+        # literal names of hotkey identifiers (for example
+        # ``hotkey.item.next``) before their Swedish descriptions. These are
+        # program keys, not user-facing English prose; do not flag words such
+        # as ``item`` inside them as anglicisms.
+        protected_spans.extend(
+            match.span()
+            for match in re.finditer(r"\bhotkey(?:\.[A-Za-z0-9_-]+)+\b", text, re.IGNORECASE)
+        )
         def inside_protected_phrase(start, end):
             return any(a <= start and end <= b for a, b in protected_spans)
         godot_api_names = {

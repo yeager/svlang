@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Ignore literal `hotkey.*` program identifiers in anglicism checks so words
+  embedded in game shortcut IDs are not mistaken for Swedish prose.
+
 ## 0.3.4 - 2026-12-11
 
 - Förtydliga README med installations-, CLI- och synonymdokumentation.
