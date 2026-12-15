@@ -64,6 +64,11 @@ def _po_target_for_analysis(source: str, translation: str) -> str:
         # unchanged in the PO catalog and are validated by format checks.
         if _PO_ANALYSIS_PLACEHOLDER_RE.search(source_line):
             target_line = _PO_ANALYSIS_PLACEHOLDER_RE.sub("värde", target_line)
+        # HTML attributes and element names are markup, not visible Swedish
+        # prose. Keep the text between tags for language checks, but don't
+        # report anglicisms found only in attributes such as
+        # ``data-w-tabs-target="trigger"``.
+        target_line = re.sub(r"</?[A-Za-z][^>]*>", " ", target_line)
         # XLIFF/Transifex placeholders carry source-code expressions in
         # equiv-text (for example ``${item.name}``). They are not translated
         # prose and must not trigger anglicism or spelling suggestions.
