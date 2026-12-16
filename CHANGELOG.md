@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.3.5 - 2026-12-16
 
+- Ignore triple-consonant warnings inside reStructuredText inline-code literals,
+  including double-backtick code spans used in translation files.
 - Ignore literal `hotkey.*` program identifiers in anglicism checks so words
   embedded in game shortcut IDs are not mistaken for Swedish prose.
 
