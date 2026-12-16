@@ -144,6 +144,19 @@ _SARSKRIVNINGAR: dict[str, str] = {
 # Based on prefix.nu/stavning and Språkrådet
 _STAVFEL: dict[str, str] = {
     # High-confidence triple-consonant misspellings at compound boundaries.
+    # Språkrådet, https://frageladan.isof.se/faqs/31080 (2026-12-16)
+    "fjärrresurs": "fjärresurs",
+    "fjärrresursen": "fjärresursen",
+    "fjärrresurser": "fjärresurser",
+    "fjärrresurserna": "fjärresurserna",
+    "dörrregel": "dörregel",
+    "dörrregels": "dörregels",
+    "dörrregeln": "dörregeln",
+    "dörrregelns": "dörregelns",
+    "dörrreglar": "dörreglar",
+    "dörrreglars": "dörreglars",
+    "dörrreglarna": "dörreglarna",
+    "dörrreglarnas": "dörreglarnas",
     "adressspecifik": "adresspecifik",
     "adressspecifika": "adresspecifika",
     "processstatus": "processtatus",
@@ -230,10 +243,6 @@ _STAVFEL: dict[str, str] = {
     "tillochmed": "till och med",
     "vokal": None,  # OK, many meanings
 }
-
-# Preserve the established spelling of the fjärrresurs word family. The
-# general three-identical-consonant heuristic must not rewrite this term.
-_TRIPLE_CONSONANT_EXEMPTIONS = {"fjärrresurs", "fjärrresurser", "fjärrresursen", "fjärrresurserna"}
 
 # Filter None
 STAVFEL = {k: v for k, v in _STAVFEL.items() if v is not None}
@@ -396,7 +405,18 @@ class SkrivreglerChecker:
 
         # ── Stavfel ──
         if self._check_stavfel:
+            protected = re.compile(
+                # Date fields, compact dates, masked codes and web addresses.
+                r'\b(?:åååå|yyyy|ddd[d]?|mmm[m]?|(?:åååå|yyyy)mmdd|'
+                r'(?:ddmm|mmdd)(?:åååå|yyyy)|x{3,}(?:-x{3,})+)\b|'
+                r'\bwww\.[\w-]+\.[\w.-]+(?:/\S*)?|'
+                r'https?://\S+|(?<!\w)/(?:[\w.-]+/)+[\w.-]*|\{[^}]*\}|<[^>]*>|``[^`]*``|`[^`]*`',
+                re.IGNORECASE,
+            )
+            spans = [m.span() for m in protected.finditer(text)]
             for m in self._stavfel_pattern.finditer(text):
+                if any(start <= m.start() < end for start, end in spans):
+                    continue
                 found = m.group(0)
                 key = found.lower()
                 correction = STAVFEL.get(key, "")
@@ -412,14 +432,9 @@ class SkrivreglerChecker:
 
             # Flag likely compound spelling errors without automatically
             # rewriting names, abbreviations, code or deliberate repetitions.
-            protected = re.compile(
-                r'https?://\S+|(?<!\w)/(?:[\w.-]+/)+[\w.-]*|\{[^}]*\}|<[^>]*>|``[^`]*``|`[^`]*`',
-                re.IGNORECASE,
-            )
-            spans = [m.span() for m in protected.finditer(text)]
             for m in re.finditer(r'\b[a-zåäö]+\b', text, re.IGNORECASE):
                 word = m.group()
-                if word.lower() in STAVFEL or word.casefold() == "mmm" or word.isupper() or re.search(r'[A-Z]{3,}', word):
+                if word.lower() in STAVFEL or word.isupper() or re.search(r'[A-Z]{3,}', word):
                     continue
                 # Mixed-case protocol/product names such as PPPoE are not
                 # Swedish compounds. Preserve the acronym exemption without
@@ -432,8 +447,14 @@ class SkrivreglerChecker:
                     continue
                 if any(start <= m.start() < end for start, end in spans):
                     continue
-                if (word.casefold() not in _TRIPLE_CONSONANT_EXEMPTIONS
-                        and re.search(r'([bcdfghjklmnpqrstvwxz])\1{2,}', word, re.IGNORECASE)):
+                if re.search(r'([aeiouyåäö])\1{2,}', word, re.IGNORECASE):
+                    issues.append(SkrivregelIssue(
+                        rule="upprepning", word=word,
+                        suggestion="Kontrollera upprepade vokaler i sammanhanget",
+                        context=self._context(text, m.start(), m.end()),
+                        position=m.start(), line=line_number(m.start()),
+                    ))
+                if re.search(r'([bcdfghjklmnpqrstvwxz])\1{2,}', word, re.IGNORECASE):
                     correction = STAVFEL.get(word.casefold())
                     issues.append(SkrivregelIssue(
                         rule="stavfel", word=word,

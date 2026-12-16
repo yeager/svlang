@@ -1,6 +1,5 @@
-# Swedish wordlist extracted from Hunspell sv_SE (LGPL) #148340 words
-# 148341 words
-aaa
+# Swedish wordlist extracted from Hunspell sv_SE (LGPL) with reviewed compounds
+# 148490 words
 aachen
 aalborg
 aaliyah
@@ -3549,6 +3548,7 @@ användar
 användaranpassad
 användargränssnitt
 användaridentitet
+användarkonfigurationskatalog
 användarkonto
 användarnamn
 användarorienterad
@@ -3699,6 +3699,7 @@ apoteksvåg
 apoteos
 apoteosera
 app
+appanvändning
 apparans
 apparat
 apparatur
@@ -3732,7 +3733,9 @@ appendix
 apperception
 appföretag
 appförsäljning
+appgenväg
 appinstallation
+appinställning
 appköp
 apple
 applekulla
@@ -3746,6 +3749,7 @@ applåd
 applådera
 applådknipande
 applådåska
+applås
 appmarknad
 appmiljonär
 apport
@@ -3793,6 +3797,7 @@ apputvecklare
 apputveckling
 appversion
 appvärlden
+appåtkomst
 aprikos
 aprikosfärgad
 aprikosgul
@@ -5308,6 +5313,7 @@ autarki
 autenticitet
 autentisera
 autentisering
+autentiseringsnyckelfil
 autentisk
 auteur
 autism
@@ -5570,6 +5576,7 @@ avflagad
 avflagnad
 avflytta
 avflyttning
+avflätningsfilter
 avflöde
 avfolka
 avfolkas
@@ -5585,6 +5592,7 @@ avfrosta
 avfrostare
 avfrostning
 avfrätning
+avfrågningsintervall
 avfukta
 avfuktare
 avfuktning
@@ -6229,6 +6237,7 @@ avslutningsdag
 avslutningsfas
 avslutningsfest
 avslutningsfika
+avslutningskod
 avslutningslåt
 avslutningsord
 avslutningspose
@@ -8257,6 +8266,7 @@ basplagg
 basplan
 basra
 basrad
+basrasterlager
 basreflex
 basresurs
 basriff
@@ -8625,6 +8635,7 @@ befruktning
 befryndad
 befrämja
 befukta
+befuktning
 befullmäktiga
 befunne
 befunnen
@@ -9931,6 +9942,7 @@ betatest
 betatesta
 betatestare
 betatestning
+betavarning
 betaversion
 bete
 beteckna
@@ -10541,6 +10553,7 @@ bildlärare
 bildläsar
 bildläsare
 bildmaterial
+bildmetadata
 bildmontage
 bildmässig
 bildning
@@ -10568,6 +10581,7 @@ bildserie
 bildsida
 bildskapande
 bildskärm
+bildskärmsvy
 bildskön
 bildsnidare
 bildspam
@@ -15774,6 +15788,7 @@ bytbar
 byte
 byteatern
 bytekod
+byteordningsmarkering
 byter
 bytesaffär
 bytesavtal
@@ -16401,6 +16416,7 @@ börsverksamhet
 börsvärde
 börsyra
 börsår
+börvärdesförskjutning
 böss
 bössa
 böste
@@ -19341,6 +19357,7 @@ demoralisering
 demorecension
 demosajt
 demoscen
+demoserver
 demosida
 demosingel
 demoskiva
@@ -20997,6 +21014,7 @@ domänadress
 domändel
 domänkapare
 domännamn
+domännamnsdel
 domännamnsregistrering
 domänverk
 don
@@ -22630,6 +22648,7 @@ dörjning
 dörr
 dörrarena
 dörrars
+dörregel
 dörrfack
 dörrfoder
 dörrhandtag
@@ -26867,6 +26886,7 @@ fass
 fasskillnad
 fasspontad
 fasspänning
+fasstyrning
 fast
 fasta
 fastande
@@ -27530,7 +27550,7 @@ femtioentusen
 femtioett
 femtioettmiljarder
 femtioettmiljoner
-femtioetttusen
+femtioettusen
 femtioettårig
 femtiofem
 femtiofemmiljarder
@@ -28047,6 +28067,7 @@ fildelare
 fildelning
 fildelningssajt
 filea
+filfelvarning
 filformat
 filhanterare
 filhantering
@@ -28221,6 +28242,7 @@ filstorlek
 filstruktur
 filsuffix
 filsystem
+filsystemlås
 filsås
 filt
 filta
@@ -28531,6 +28553,7 @@ finntorp
 finnutbrott
 finnväv
 finpapper
+finpartikelfilter
 finplanering
 finpolera
 finpolering
@@ -29097,6 +29120,7 @@ fjärrbelägen
 fjärrblockering
 fjärrdetonera
 fjärren
+fjärresurs
 fjärrfart
 fjärrkontroll
 fjärrkyla
@@ -29115,11 +29139,13 @@ fjärrsyn
 fjärrsynt
 fjärrtrafik
 fjärrtåg
+fjärrvy
 fjärrvärme
 fjärrvärmeanläggning
 fjärrvärmenät
 fjärrvärmesystem
 fjärrvärmeverk
+fjärråtkomstvy
 fjärsing
 fjärt
 fjärta
@@ -29427,6 +29453,7 @@ flerstrålig
 flerstädes
 flerstämmig
 flerstämmighet
+flertaktspaus
 flertal
 flertallen
 flertalsform
@@ -29496,6 +29523,7 @@ flik
 flika
 flikad
 flikbladig
+flikgrupp
 flikhantering
 flikig
 flikighet
@@ -33557,7 +33585,7 @@ fyrtioentusen
 fyrtioett
 fyrtioettmiljarder
 fyrtioettmiljoner
-fyrtioetttusen
+fyrtioettusen
 fyrtiofem
 fyrtiofemmiljarder
 fyrtiofemmiljoner
@@ -34650,6 +34678,8 @@ förbigående
 förbigången
 förbigångs
 förbiilande
+förbikopplingsingång
+förbikopplingsläge
 förbilliga
 förbimarsch
 förbinda
@@ -35484,6 +35514,7 @@ förifylld
 förimpregnerad
 förindustriell
 förinspelad
+förinspelning
 förinstallera
 förinstallerad
 förinställd
@@ -36197,6 +36228,7 @@ försköning
 förslag
 förslagen
 förslagenhet
+förslagsnot
 förslagsrätt
 förslagsställare
 förslagsverksamhet
@@ -38935,6 +38967,7 @@ giftutsläpp
 giftverkan
 gig
 gigabit
+gigabitnätverk
 gigabyte
 gigabytes
 gigabytesdisk
@@ -40307,6 +40340,7 @@ granskning
 granskningsarbete
 granskningsgrupp
 granskningskommission
+granskningskö
 granskningsman
 granskningsmän
 granskningsnämnd
@@ -40558,6 +40592,7 @@ greppbar
 greppbarhet
 greppbräda
 greppbräde
+greppbrädesdiagram
 greppriktig
 greta
 grete
@@ -40848,6 +40883,7 @@ grovmalen
 grovmaskig
 grovmotorik
 grovna
+grovpartikelfilter
 grovpixlig
 grovplanera
 grovplanering
@@ -41089,6 +41125,7 @@ gruppledare
 grupplivförsäkring
 gruppmatch
 gruppmedlem
+gruppmedlemsattribut
 gruppmöte
 gruppordförande
 grupprabatt
@@ -41323,6 +41360,7 @@ gränsröse
 gränsskikt
 gränsskydd
 gränssnitt
+gränssnittslås
 gränssocken
 gränssprängande
 gränsstad
@@ -44388,6 +44426,7 @@ harpolekare
 harpospel
 harpospelare
 harpoton
+harppedaldiagram
 harpspel
 harpspelare
 harpsträng
@@ -46132,6 +46171,7 @@ historieuppsats
 historieverk
 historik
 historiker
+historiklängd
 historiograf
 historiografi
 historisera
@@ -46315,6 +46355,7 @@ hjälporgan
 hjälporganisation
 hjälpprogram
 hjälpreda
+hjälpreläutgång
 hjälpsam
 hjälpsamhet
 hjälpsamt
@@ -48748,6 +48789,7 @@ händelsebeskrivningen
 händelsefattig
 händelseförlopp
 händelsekedja
+händelsekod
 händelselös
 händelselöshet
 händelserik
@@ -50114,6 +50156,7 @@ hörnpelare
 hörnplacering
 hörnplats
 hörnpunkt
+hörnpunktsgrupp
 hörnqvist
 hörnradhus
 hörnregel
@@ -50691,7 +50734,6 @@ ihållande
 ihållig
 ihållighet
 ii
-iii
 iittala
 ikano
 ikanobanken
@@ -50706,6 +50748,7 @@ ikläda
 ikon
 ikonbild
 ikonbyggnad
+ikonfil
 ikoniserad
 ikonisk
 ikonmålar
@@ -51120,6 +51163,8 @@ indalsälven
 indansande
 indata
 indatafil
+indatalager
+indatavektor
 indefinita
 indela
 indelning
@@ -51410,6 +51455,7 @@ infetta
 infettad
 infettning
 infibulation
+infil
 infiltrad
 infiltration
 infiltratör
@@ -52069,6 +52115,7 @@ inlogera
 inloggad
 inloggning
 inloggningskod
+inloggningspil
 inlopp
 inloppsrör
 inlotsad
@@ -52198,6 +52245,7 @@ innehållsanalys
 innehållsdeklaration
 innehållsdeklarera
 innehållsdiger
+innehållsfil
 innehållsförteckning
 innehållslig
 innehållslös
@@ -52761,6 +52809,7 @@ installationsakt
 installationsdisk
 installationsfas
 installationsfil
+installationskod
 installationstal
 installator
 installatör
@@ -52780,6 +52829,8 @@ instegslist
 instick
 instickning
 instickslås
+insticksmodulberoende
+insticksmodulsfil
 insticksprogram
 instifta
 instiftar
@@ -59144,6 +59195,7 @@ klaviatur
 klaviaturspelare
 klavikord
 klavreström
+klavstil
 kleerup
 klegg
 kleggig
@@ -59208,6 +59260,7 @@ klickljud
 klickning
 klickvis
 klient
+klientcertifikatfil
 klientdel
 klientel
 klientelism
@@ -60280,9 +60333,12 @@ kockums
 kod
 koda
 kodak
+kodalternativ
 kodanalys
 kodande
 kodare
+kodarförinställning
+kodavsnitt
 kodbas
 kodbeteckning
 kodbibliotek
@@ -60295,6 +60351,7 @@ kodeintablett
 kodek
 kodex
 kodexempel
+kodgenerering
 kodgranskning
 kodicill
 kodifiera
@@ -60313,6 +60370,7 @@ kodnamn
 kodning
 kodnummer
 kodnyckel
+kodområde
 kodord
 kodpenna
 kodrad
@@ -62719,6 +62777,7 @@ kortverkande
 kortversion
 kortvingad
 kortvuxen
+kortvy
 kortväga
 kortvägg
 kortväxt
@@ -66823,6 +66882,7 @@ köpmantorget
 köpmecka
 köpmän
 köpoption
+köposition
 köpoäng
 köppar
 köproblem
@@ -66944,6 +67004,7 @@ kösamordnare
 kösituation
 kössö
 köstatistik
+köstorlek
 kösystem
 kötid
 kött
@@ -67097,6 +67158,7 @@ laddning
 laddningsbar
 laddningsdon
 laddningsfas
+laddningsgräns
 laddningskapacitet
 laddningsrelä
 laddplats
@@ -68973,6 +69035,7 @@ licensavtal
 licensbelagd
 licensera
 licensering
+licensfil
 licensfinansierad
 licensiera
 licensiering
@@ -70525,6 +70588,7 @@ loggböcker
 loggert
 loggertsegel
 loggfil
+loggfilskatalog
 loggia
 logginlägg
 loggning
@@ -72069,6 +72133,7 @@ läsbarhet
 läsbarn
 läsbegåvad
 läsbegåvning
+läsbehörighet
 läsbelysning
 läsbeteende
 läsbord
@@ -72909,6 +72974,7 @@ låsbygel
 låsbyte
 låscylinder
 låsdyrkning
+låsenhet
 låsfabrik
 låsfirma
 låsfunktion
@@ -72949,6 +73015,7 @@ låsspray
 låssprint
 låsspärr
 låsstift
+låssymbol
 låssystem
 låstangent
 låstillverkare
@@ -74570,11 +74637,15 @@ maoistiske
 maori
 maorisk
 mapp
+mappfel
 mapphållare
 mapplethorpe
 mapplista
+mappnamn
 mappning
 mappstruktur
+mappväljare
+mappåtgärd
 maputo
 mara
 marabou
@@ -76494,6 +76565,7 @@ mellanklass
 mellanklassbil
 mellankommande
 mellankomst
+mellankretsspänning
 mellankrigs
 mellankrigsgeneration
 mellankrigstid
@@ -76993,6 +77065,7 @@ metroförbindelse
 metrohållplats
 metrolinje
 metronom
+metronomangivelse
 metropol
 metropolit
 metropolitan
@@ -78411,7 +78484,6 @@ ml
 mladic
 mladić
 mm
-mmm
 mnemoteknik
 mnemoteknisk
 mnkr
@@ -78628,6 +78700,7 @@ modfälld
 modfälldhet
 modiano
 modifiera
+modifierartangent
 modifiering
 modifikation
 modig
@@ -78742,6 +78815,7 @@ molnaktör
 molnallians
 molnanpassad
 molnanpassning
+molnanslutning
 molnanvändare
 molnanvändning
 molnapplikation
@@ -78786,6 +78860,7 @@ molnhöjd
 molnig
 molnighet
 molninfrastruktur
+molninloggning
 molninvestering
 molnkant
 molnklassificering
@@ -80991,6 +81066,7 @@ mätglas
 mäthjul
 mätinstitut
 mätinstrument
+mätintervall
 mätintyg
 mätklocka
 mätkolv
@@ -81216,6 +81292,7 @@ månadssten
 månadstidning
 månadsvill
 månadsvis
+månadsvy
 månansikte
 månatlig
 månatligen
@@ -81549,6 +81626,7 @@ mönsterelev
 mönstergill
 mönsterglad
 mönsterkort
+mönsterlås
 mönsterpassa
 mönsterritare
 mönsterrulla
@@ -82739,6 +82817,7 @@ nedkörning
 nedladda
 nedladdning
 nedladdningsbar
+nedladdningspil
 nedlade
 nedlagd
 nedlagt
@@ -83852,7 +83931,7 @@ nittioentusen
 nittioett
 nittioettmiljarder
 nittioettmiljoner
-nittioetttusen
+nittioettusen
 nittiofem
 nittiofemmiljarder
 nittiofemmiljoner
@@ -83998,6 +84077,8 @@ nockeby
 nockebyhov
 nocturne
 nod
+nodenhet
+nodgrupp
 nodlinje
 nodtyp
 noel
@@ -84518,6 +84599,8 @@ notificering
 notifiera
 notifiering
 notifikation
+notinmatning
+notinmatningsläge
 notis
 notisblock
 notisbyrå
@@ -84527,11 +84610,16 @@ notisskrivare
 notisspalt
 notkunnig
 notlinje
+notlängd
 notläsning
 notorisk
 notpapper
 notplan
 notrad
+notradsavstånd
+notradslinje
+notradsmellanrum
+notradstext
 notsamling
 notsiffra
 notskrift
@@ -84813,8 +84901,12 @@ nyckelben
 nyckelbensbrott
 nyckelbiotop
 nyckelblomster
+nyckeldel
 nyckelfaktor
 nyckelfigur
+nyckelfil
+nyckelfilsautentisering
+nyckelfilskatalog
 nyckelfråga
 nyckelfärdig
 nyckelgestalt
@@ -85934,8 +86026,10 @@ nätverksdel
 nätverksdisk
 nätverkskort
 nätverksmask
+nätverksobjektkatalog
 nätverksprotokoll
 nätverkstekniker
+nätverksvärd
 nätversion
 nätvinge
 nätvän
@@ -86127,6 +86221,7 @@ nödkylsystem
 nödköp
 nödköpa
 nödladdare
+nödladdning
 nödlager
 nödlagstiftning
 nödlanda
@@ -86184,6 +86279,7 @@ nödtrafik
 nödtransport
 nödtvungen
 nödtvång
+nöduppvärmning
 nödutgång
 nödutrustning
 nödutryckning
@@ -94400,6 +94496,7 @@ pool
 poolanläggning
 poolbad
 poolbar
+poolbelysning
 pooldäck
 poolhus
 poolhäng
@@ -94411,6 +94508,7 @@ poolpartyna
 poolskötare
 pooltak
 poolvatten
+poolöverdrag
 pop
 popaganda
 popakt
@@ -94988,7 +95086,6 @@ poängtera
 poängtering
 poängvann
 ppm
-ppp
 pr
 pracka
 prada
@@ -98616,6 +98713,7 @@ rasterbild
 rasterformat
 rastergrafik
 rastergrafisk
+rasterlager
 rastermönster
 rasterpunkt
 rastertäthet
@@ -99235,6 +99333,7 @@ registerfil
 registerföra
 registerföring
 registerkort
+registernyckelnamn
 registerton
 registerutdrag
 registrator
@@ -99678,6 +99777,7 @@ relä
 reläa
 reläbaserad
 reläbox
+reläkanal
 reläkontakt
 reläschema
 reläschemana
@@ -100241,6 +100341,7 @@ reservhjul
 reservhjulsbalja
 reservist
 reservkapital
+reservkod
 reservkraft
 reservkraftverk
 reservlag
@@ -100285,6 +100386,7 @@ residensstad
 residensstäder
 resident
 residera
+residualkarta
 residuum
 resignation
 resignera
@@ -102095,6 +102197,7 @@ rouseff
 rousseau
 rousseff
 router
+routningstabell
 roué
 rov
 rova
@@ -102381,6 +102484,7 @@ rumstera
 rumstyp
 rumsuppfattning
 rumsupplevelse
+rumsuppvärmning
 rumsuthyrare
 rumsuthyrning
 rumsvarm
@@ -102628,6 +102732,7 @@ rutarbete
 rutat
 rutavdrag
 rutbaserad
+rutbredd
 rutenium
 ruter
 ruterbud
@@ -102655,6 +102760,7 @@ rutger
 rutgersson
 rutgrävning
 ruth
+ruthöjd
 rutig
 rutin
 rutinarbete
@@ -102692,9 +102798,11 @@ rutsystem
 rutt
 rutten
 ruttenhet
+ruttinställning
 ruttjänst
 ruttna
 ruttplanering
+rutuppsättning
 rutverk
 rutvik
 ruud
@@ -104121,6 +104229,7 @@ röst
 rösta
 röstandel
 röstare
+röstassistentenhet
 röstberättigad
 röstboskap
 röstbrevlåda
@@ -104136,6 +104245,7 @@ röstlund
 röstläge
 röstlängd
 röstmagnet
+röstmeddelandesymbol
 röstmemo
 röstmässig
 röstning
@@ -106815,6 +106925,7 @@ servicehus
 serviceinriktad
 serviceinrättning
 servicejobb
+servicekod
 servicekontor
 servicekontrakt
 servicekostnad
@@ -107019,7 +107130,7 @@ sextioentusen
 sextioett
 sextioettmiljarder
 sextioettmiljoner
-sextioetttusen
+sextioettusen
 sextiofalt
 sextiofem
 sextiofemmiljarder
@@ -107398,6 +107509,7 @@ sidlänt
 sidmall
 sidmarginal
 sidnamn
+sidnavigering
 sidney
 sidnummer
 sidnumrera
@@ -108419,7 +108531,7 @@ sjuttioentusen
 sjuttioett
 sjuttioettmiljarder
 sjuttioettmiljoner
-sjuttioetttusen
+sjuttioettusen
 sjuttiofem
 sjuttiofemma
 sjuttiofemmiljarder
@@ -109246,6 +109358,7 @@ skandisk
 skandium
 skanna
 skanner
+skannerläge
 skanning
 skanova
 skans
@@ -111702,6 +111815,8 @@ skärmblad
 skärmbreddare
 skärmdump
 skärmdumpa
+skärmdumpfil
+skärmdumpfunktion
 skärmfjäll
 skärmflygar
 skärmflygare
@@ -111710,6 +111825,8 @@ skärmgaller
 skärmholmen
 skärmlampa
 skärmlås
+skärmlåsfunktion
+skärmlåsläge
 skärmlös
 skärmmössa
 skärmning
@@ -113997,7 +114114,6 @@ smörsås
 snabb
 snabba
 snabbakad
-snabbborsta
 snabbdejta
 snabbdopp
 snabbdusch
@@ -114046,6 +114162,7 @@ snabbmatskedja
 snabbmatsrestaurang
 snabbmeddelande
 snabbnudlar
+snabborsta
 snabbporträtt
 snabbprotokoll
 snabbrepris
@@ -116393,6 +116510,7 @@ spelsugen
 spelsystem
 spelsäsong
 spelsätt
+speltekniksanvisning
 spelteori
 speltid
 speltillfälle
@@ -117481,6 +117599,7 @@ spökhistorien
 spökhus
 spöklik
 spöknippe
+spöknot
 spökrädda
 spökrädde
 spökskepp
@@ -117835,6 +117954,7 @@ standardavvikelse
 standardbil
 standarddans
 standarddos
+standardfelutmatning
 standardformat
 standardfras
 standardfråga
@@ -117842,6 +117962,7 @@ standardhöjning
 standardisera
 standardisering
 standardkrav
+standardljudingång
 standardlås
 standardlåt
 standardlösning
@@ -118003,6 +118124,7 @@ stationeringsort
 stationsbefäl
 stationsbyggnad
 stationshus
+stationskod
 stationsområde
 stationsort
 stationssamhälle
@@ -120653,6 +120775,7 @@ stämmobeslut
 stämmoombud
 stämmoprotokoll
 stämnagel
+stämnamn
 stämning
 stämningsansökan
 stämningsansökningar
@@ -120683,6 +120806,7 @@ stämplare
 stämpling
 stämskruv
 stämsång
+stämtilldelning
 stämton
 stämts
 ständer
@@ -121117,6 +121241,7 @@ subliminal
 sublimitet
 submarin
 submikroskopisk
+subnät
 suboptimal
 suboptimera
 suboptimering
@@ -122241,6 +122366,7 @@ svepskäl
 svepteknik
 sveptunnelmikroskop
 svepyta
+svepåtgärd
 sverige
 sverigebesök
 sverigedemokrat
@@ -123210,6 +123336,7 @@ systemerare
 systemering
 systemfel
 systemfil
+systemfältsikon
 systemhot
 systemis
 systemisk
@@ -123523,6 +123650,7 @@ sända
 sändar
 sändare
 sändarnät
+sändbuffert
 sändebrev
 sändebud
 sändknapp
@@ -123953,7 +124081,6 @@ såvida
 såvitt
 såväl
 såå
-sååå
 sébastien
 söckendag
 söckenhelg
@@ -125079,6 +125206,7 @@ tangent
 tangentbord
 tangentborg
 tangentiell
+tangentkod
 tangentlås
 tangera
 tangering
@@ -127221,6 +127349,7 @@ tillkomstår
 tillkonstrad
 tillkoppla
 tillkoppling
+tillkopplingsläge
 tillkorkad
 tillkortakommande
 tillkrånglad
@@ -127472,6 +127601,7 @@ tillvaratog
 tillvaro
 tillverka
 tillverkar
+tillverkarkod
 tillverkning
 tillverkningsfas
 tillverkningsfel
@@ -128069,7 +128199,7 @@ tjugoett
 tjugoetthundra
 tjugoettmiljarder
 tjugoettmiljoner
-tjugoetttusen
+tjugoettusen
 tjugoettårig
 tjugoettåring
 tjugofaldig
@@ -129221,6 +129351,7 @@ torneträsk
 torneälven
 torneå
 tornfalk
+tornfläkt
 tornfönster
 tornförsvar
 tornglugg
@@ -130314,7 +130445,7 @@ trettioentusen
 trettioett
 trettioettmiljarder
 trettioettmiljoner
-trettioetttusen
+trettioettusen
 trettiofalt
 trettiofem
 trettiofemmiljarder
@@ -132509,6 +132640,8 @@ tvådäckad
 tvådörrars
 tvåeggad
 tvåfaktorsautentisering
+tvåfaktorsautentiseringskod
+tvåfaktorskod
 tvåfaldig
 tvåfamiljsfastighet
 tvåfamiljshus
@@ -134945,6 +135078,7 @@ uppladdare
 uppladdning
 uppladdningsbar
 uppladdningsfas
+uppladdningspil
 upplag
 upplaga
 upplagad
@@ -135130,6 +135264,7 @@ upprepbar
 upprepbarhet
 upprepning
 upprepningsbar
+upprepningspil
 uppresa
 uppresning
 uppressad
@@ -136228,6 +136363,7 @@ utcheckning
 utdaning
 utdata
 utdatafil
+utdatavektorkarta
 utdaterad
 utdebatterad
 utdebitera
@@ -136402,6 +136538,7 @@ utfasande
 utfasning
 utfattig
 utfestad
+utfil
 utfiskad
 utfiskning
 utflagga
@@ -136547,6 +136684,7 @@ utgång
 utgången
 utgångsbud
 utgångsdatum
+utgångsfas
 utgångsförbud
 utgångshastighet
 utgångskrav
@@ -136731,6 +136869,7 @@ utleverering
 utljud
 utloggad
 utloggning
+utloggningspil
 utlokalisera
 utlokalisering
 utlopp
@@ -137381,6 +137520,7 @@ utsuger
 utsugit
 utsugning
 utsugs
+utsugsfläkt
 utsvettning
 utsvulten
 utsvultenhet
@@ -139636,6 +139776,7 @@ verkningsfull
 verkningsgrad
 verkningslös
 verkningslöshet
+verknummer
 verksam
 verksamhet
 verksamhetsansvarig
@@ -140121,7 +140262,6 @@ vigvattenskål
 vigvattensskål
 vigör
 vii
-viii
 vik
 vika
 vikande
@@ -141108,6 +141248,7 @@ visningshus
 visningshägn
 visningskar
 visningslägenhet
+visningsnod
 visningsrum
 visningsrätt
 visningssal
@@ -141736,6 +141877,7 @@ vuxit
 vvs
 vy
 vykort
+vylager
 vyssa
 vyssanlull
 vyssja
@@ -142517,6 +142659,7 @@ väppling
 värd
 värdcell
 värdcentral
+värdcertifikatfil
 värddator
 värddjur
 värde
@@ -142592,6 +142735,7 @@ värdmamma
 värdmoder
 värdmor
 värdmödrar
+värdnamnsuppslag
 värdnation
 värdort
 värdpar
@@ -143152,6 +143296,8 @@ växelmynt
 växelnav
 växelomsättning
 växelpengar
+växelriktardrift
+växelriktarläge
 växelspak
 växelspaksknopp
 växelspel
@@ -143783,6 +143929,7 @@ webbsupport
 webbsända
 webbsändning
 webbsök
+webbsökresultat
 webbteve
 webbtjänst
 webbutik
@@ -144046,7 +144193,6 @@ wrocław
 wt
 wulff
 wurst
-www
 wykman
 wyoming
 wägner
@@ -144077,7 +144223,6 @@ xhtml
 xi
 xiamen
 xii
-xiii
 xinjiang
 xiv
 xix
@@ -144086,7 +144231,6 @@ xperia
 xv
 xvi
 xvii
-xviii
 xx
 xylitol
 xylocain
@@ -146145,6 +146289,7 @@ zürich
 återanknytning
 återanpassa
 återanpassning
+återanropsfunktion
 återanskaffa
 återanskaffning
 återanskaffningsvärde
@@ -146412,7 +146557,9 @@ zürich
 återställelse
 återställning
 återställningsbar
+återställningskod
 återställningskostnad
+återställningspil
 återställningstecken
 återstå
 återstående
@@ -146589,6 +146736,7 @@ zürich
 åtkommits
 åtkomst
 åtkomsthandling
+åtkomstkod
 åtkomsttid
 åtlyda
 åtlydd
@@ -146668,7 +146816,7 @@ zürich
 åttioett
 åttioettmiljarder
 åttioettmiljoner
-åttioetttusen
+åttioettusen
 åttiofem
 åttiofemmiljarder
 åttiofemmiljoner
@@ -146804,6 +146952,7 @@ zürich
 ödmjuk
 ödmjuka
 ödmjukhet
+ödriftsläge
 ödskölt
 ödsla
 ödslig
@@ -148224,6 +148373,7 @@ zürich
 övervakningsorgan
 övervakningssystem
 övervakningsutrustning
+övervakningsvy
 övervakt
 övervalla
 övervann

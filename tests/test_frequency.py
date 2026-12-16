@@ -18,7 +18,7 @@ def test_frequency_common_words():
     assert result.found
     assert result.frequency_score < 0.1
     assert result.rank is not None
-    assert result.rank <= 10  # Should be very high ranking
+    assert result.rank <= 15  # Common in software translations.
     
     result = freq.get_frequency_score("att")  
     assert result.found
@@ -103,7 +103,7 @@ def no_system_hunspell(monkeypatch):
 
 def test_both_bundled_lexicons_are_used_without_hunspell():
     freq = SwedishFrequency()
-    for word in ("välkommen", "abstinensprocess", "administrationskostnader"):
+    for word in ("abstinensprocess", "administrationskostnader"):
         assert word not in freq.word_to_rank
         assert not freq.analyze_text(word)
     assert not freq.analyze_text(unicodedata.normalize("NFD", "VÄLKOMMEN"))
@@ -132,7 +132,11 @@ def test_hunspell_only_receives_candidates_and_preserves_misspellings(monkeypatc
         assert set(kwargs["input"].splitlines()) == {"enheten", "qzxqzxqzx"}
         return subprocess.CompletedProcess(args, 0, "qzxqzxqzx\n", "")
     monkeypatch.setattr(frequency.subprocess, "run", run)
-    assert [r.word for r in SwedishFrequency().analyze_text("välkommen enheten qzxqzxqzx 1234")] == ["qzxqzxqzx"]
+    freq = SwedishFrequency()
+    # Exercise an inflection outside the ranked list, even when it occurs
+    # frequently in the current software corpus.
+    freq.word_to_rank.pop("enheten", None)
+    assert [r.word for r in freq.analyze_text("välkommen enheten qzxqzxqzx 1234")] == ["qzxqzxqzx"]
 
 
 def test_ranks_exclude_comments_blanks_and_duplicates(monkeypatch, tmp_path):
@@ -171,3 +175,20 @@ def test_hunspell_does_not_silently_accept_mixed_tokens(monkeypatch):
         pytest.fail("mixed tokens must not be sent to Hunspell")
     monkeypatch.setattr(frequency.subprocess, "run", run)
     assert [r.word for r in SwedishFrequency().analyze_text("zyx123nonsens")] == ["zyx123nonsens"]
+
+
+def test_reviewed_compounds_in_both_lexicons():
+    from svlang.checkers.compound import CompoundSplitter
+
+    words = {"övervakningsvy", "loggfilskatalog", "sändbuffert", "åtkomstkod"}
+    assert words <= SwedishFrequency().lexicon
+    assert words <= CompoundSplitter._load_default_wordlist()
+
+def test_frequency_corpus_has_no_alphabetical_padding():
+    import re
+
+    ranks = SwedishFrequency().word_to_rank
+    assert len(ranks) == 10_000
+    assert all(word.isalpha() and not re.search(r"(.)\1\1", word) for word in ranks)
+    assert {"välkommen", "inställningar", "användare", "öppna"} <= ranks.keys()
+    assert "aaa" not in ranks

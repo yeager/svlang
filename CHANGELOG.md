@@ -1,5 +1,12 @@
 # Changelog
 
+## Ej utgivet
+
+- Ersätt den alfabetiska utfyllnaden i frekvenslistan med uppmätta frekvenser i svenska programtexter.
+- Rätta skattefria i Folkets lexikon och tillämpa Språkrådets regel för tre lika konsonanter även på fjärresurs och dörregel. Upprepade vokaler får en separat granskningsfråga.
+
+- Lägg till 157 svenska fackord och sammansättningar i ordlistan för frekvensanalys och sammansättningar.
+
 ## 0.3.5 - 2026-12-16
 
 - Ignore triple-consonant warnings inside reStructuredText inline-code literals,

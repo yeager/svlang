@@ -124,9 +124,13 @@ def test_unknown_triple_consonants_are_warnings_without_auto_correction():
 
 def test_isof_fjarrresurs_regression():
     checker = SkrivreglerChecker()
-    assert checker.check(
-        "Aktivera fjärrresurs, fjärrresurser, fjärrresursen och fjärrresurserna."
-    ) == []
+    text = "Aktivera fjärrresurs, fjärrresurser, fjärrresursen och fjärrresurserna."
+    assert [issue.suggestion for issue in checker.check(text)] == [
+        "fjärresurs", "fjärresurser", "fjärresursen", "fjärresurserna",
+    ]
+    assert checker.check(text.replace("rrr", "rr")) == []
+    assert checker.check("En dörrregel.")[0].suggestion == "dörregel"
+    assert checker.check("En dörregel och en fjärr-resurs. ``fjärrresurs``") == []
 
 
 def test_unquoted_local_paths_are_not_triple_consonant_words():
@@ -142,3 +146,18 @@ def test_temperature_units_use_degree_sign_not_ordinal_sign():
     assert len(degree_issues) == 2
     assert all('gradtecknet °' in issue.suggestion for issue in degree_issues)
     assert checker.check('Välj 90 °C eller 122 °F.') == []
+
+
+def test_repeated_vowels_get_separate_editorial_advice():
+    issues = SkrivreglerChecker().check("Det går lååångsamt. ÅÅÅÅ-MM-DD ``aaa``")
+    assert [(i.rule, i.word) for i in issues] == [("upprepning", "lååångsamt")]
+
+
+def test_date_fields_and_masked_codes_are_not_swedish_words():
+    checker = SkrivreglerChecker()
+    for sample in ("åååå-mm-dd", "yyyy/MM/dd", "ddmmåååå", "ååååmmdd",
+                   "ddd d mmmm", "xxx-xxx", "www.exempel.se/kalllista"):
+        assert not [i for i in checker.check(sample) if i.rule in {"stavfel", "upprepning"}]
+    issues = checker.check("Ange åååå-mm-dd för en dörrregel eller en upppil.")
+    assert [i.word for i in issues if i.rule == "stavfel"] == ["dörrregel", "upppil"]
+    assert any(i.rule == "upprepning" for i in checker.check("En lååång dag."))

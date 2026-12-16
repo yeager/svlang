@@ -16,7 +16,7 @@ heuristisk kontroll av hur naturlig en mening verkar. Verktyget ger snabb
 - `check` kontrollerar ord mot de medföljande svenska lexikonen och, när det
   finns, Hunspells svenska ordlista. PO-, JSON-, Fluent-, Qt TS-, TypeScript-
   och TSX-resurser granskas med måltexten utan nycklar eller kodsyntax.
-- `freq` visar förekomst i den uppskattade frekvenslistan.
+- `freq` visar förekomst i frekvenslistan för svenska programtexter.
 - `skrivregler` hittar vanliga formella skrivregelavvikelser.
 - `natural` ger heuristiska signaler om formuleringar som kan behöva ses över.
 - `synonyms` söker i den medföljande Swesaurus-datan och visar källbelagda
@@ -163,7 +163,7 @@ uttryck kan vara ett sammansatt ord.
 | `consistency` | `svlang consistency a.po b.po` | Jämför översättningar av återkommande källsträngar. |
 | `synonyms` | `svlang synonyms glad --limit 20` | Hitta betydelsekopplade synonymkandidater från Swesaurus. |
 | `lookup` | `svlang lookup hus` | Slå upp svenska ord i Folkets lexikon; `--reverse` söker engelska till svenska. |
-| `freq` | `svlang freq ovanligt` | Visa om ordet finns i den uppskattade frekvenslistan. |
+| `freq` | `svlang freq ovanligt` | Visa om ordet finns i frekvenslistan för svenska programtexter. |
 | `natural` | `svlang natural --text "Det här är en mening."` | Visa heuristiska signaler om formuleringar som kan behöva ses över. |
 | `compound` | `svlang compound "användar gränssnitt"` | Undersök om ett särskrivet uttryck kan vara ett sammansatt ord. |
 | `lix` | `svlang lix --file text.txt` | Beräkna textens LIX-värde. |
@@ -198,8 +198,8 @@ stöd kräver tilläggsberoendena som installeras med `pip install
 'svlang[typescript]'`. Fluent-filer kräver paketet `fluent.syntax`, som ingår i
 standardinstallationens beroenden.
 
-Frekvenslistan är en uppskattning byggd av vanliga ord och en ordlista, inte
-uppmätta korpusfrekvenser. `freq` visar bara förekomst i den listan;
+[Frekvenslistan](docs/frekvensunderlag.md) bygger på uppmätta förekomster i svenska
+programtexter. `freq` visar ordformens placering i det underlaget.
 `found: false` betyder inte att ordet är felstavat. Frekvensförslag är råd och
 gör inte ensamma att `check` avslutas med status 1.
 
