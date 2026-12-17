@@ -11,6 +11,27 @@ svlang är ett kommandoradsverktyg för svensk språkgranskning i
 heuristisk kontroll av hur naturlig en mening verkar. Verktyget ger snabb
 återkoppling, men ersätter inte språkgranskning i sitt sammanhang.
 
+## [Utgåva 0.3.6](https://github.com/yeager/svlang/releases/tag/v0.3.6) · 17 december 2026
+
+Frekvenslistan innehåller **10 000 svenska ordformer**. Underlaget omfattar
+325 973 termpar och 110 358 poster i 196 projektordlistor. Varje normaliserad
+måltext räknas en gång. Ordformerna har kontrollerats med
+[hunspell-sv](https://github.com/yeager/hunspell-sv).
+
+Prova `svlang freq inställningar`. Ordet har plats 53 i den här utgåvan.
+Även korrekt stavade ord kan saknas i listan. Läs mer om
+[urvalet och hur listan återskapas](docs/frekvensunderlag.md).
+
+### Systempaket
+
+Med [Debianförrådet](https://github.com/yeager/debian-repo) aktiverat kör du
+`sudo apt install svlang`. På Fedora 44 använder du
+[RPM-förrådet](https://github.com/yeager/rpm-repo) och `sudo dnf install svlang`.
+
+Vid manuell installation från [utgåvan](https://github.com/yeager/svlang/releases/tag/v0.3.6)
+väljer du `svlang_0.3.6-2_all.deb` eller `svlang-0.3.6-3.fc44.noarch.rpm`
+och motsvarande `python3-fluent-syntax` för Fluent-filer.
+
 ## Funktioner
 
 - `check` kontrollerar ord mot de medföljande svenska lexikonen och, när det
@@ -36,10 +57,6 @@ Installera eller uppgradera från PyPI:
 ```bash
 python -m pip install --upgrade svlang
 ```
-
-PyPI-paketet är den dokumenterade installationsmetoden. Se
-[GitHub-utgåvorna](https://github.com/yeager/svlang/releases) för källkod och
-versionsinformation.
 
 ## Bygg från källkod
 
