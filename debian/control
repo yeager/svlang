@@ -13,6 +13,7 @@ Vcs-Git: https://github.com/yeager/svlang.git
 Vcs-Browser: https://github.com/yeager/svlang
 
 Package: svlang
+Provides: python3-svlang (= ${binary:Version})
 Architecture: all
 Depends: ${python3:Depends}, ${misc:Depends}
 Description: Swedish language analysis tool

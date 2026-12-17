@@ -82,5 +82,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VER=${{ steps.version.outputs.version }}
+          if gh release view "$GITHUB_REF_NAME" --json assets --jq ' .assets[].name' | grep -Fxq "svlang_${VER}-1_all.deb"; then exit 0; fi
           gh release upload "v${VER}" svlang_${VER}-1_all.deb --clobber 2>/dev/null || \
           gh release upload "${GITHUB_REF_NAME}" svlang_${VER}-1_all.deb --clobber

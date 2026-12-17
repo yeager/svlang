@@ -1,6 +1,6 @@
 # svlang
 
-[![Version](https://img.shields.io/badge/version-0.3.5-blue)](https://github.com/yeager/svlang/releases/tag/v0.3.5)
+[![Version](https://img.shields.io/badge/version-0.3.6-blue)](https://github.com/yeager/svlang/releases/tag/v0.3.6)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Python](https://img.shields.io/badge/python-3.10+-blue)
 
@@ -286,6 +286,7 @@ Bidrag välkomnas!
 
 ## Changelog
 
+- **0.3.6** – Uppdaterade frekvensdata från granskade svenska översättningar och förbättrad granskning av upprepade bokstäver.
 - **0.3.5**: Skyddar kodspann med dubbla backtickar från falska varningar om tre lika konsonanter; koden granskar fortsatt vanlig text.
 - **0.3.4**: Förtydligar installation, CLI-användning och synonymdokumentation.
 - **0.3.3**: Ignorerar kodplatshållare i språkgranskning av PO-filer och dokumenterar synonymkommandot även i den engelska referensen.
