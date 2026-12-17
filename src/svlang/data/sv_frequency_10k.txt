@@ -1118,13 +1118,13 @@ brus
 enstaka
 förinställning
 gud
+inaktiverat
 kapitel
 kopierar
 längre
 sammanfattning
 synlig
 hej
-inaktiverat
 loggning
 minst
 målet
@@ -1345,6 +1345,7 @@ certifikatet
 enkla
 flyttar
 inbjudan
+kinesiska
 kontrast
 marginal
 möjliga
@@ -1358,7 +1359,6 @@ döda
 favoriter
 gränssnittet
 hål
-kinesiska
 platta
 rapporter
 tester
@@ -8480,6 +8480,7 @@ associationer
 astronomiska
 asymmetrisk
 asynkront
+attackera
 attacktid
 auktoriserad
 autentiseringsdatabas
@@ -9209,6 +9210,7 @@ superhög
 supernovor
 surroundljud
 svartlistade
+svår
 symbolformer
 symlänk
 synkroniseringsinställningar
@@ -9447,7 +9449,6 @@ artikeltext
 artistminiatyrer
 asp
 astronautnamn
-attackera
 attributets
 attributtabellen
 attributtabeller
@@ -9999,4 +10000,3 @@ leka
 lektioner
 leverantörens
 licensinformation
-linjeattribut
