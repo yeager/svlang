@@ -1,4 +1,4 @@
-# Svenska ordformer i översatta programtexter, 2026-12-16
+# Svenska ordformer i översatta programtexter, 2026-12-17
 # Fallande antal förekomster. Se docs/frekvensunderlag.md.
 för
 till
@@ -1510,6 +1510,7 @@ genererade
 kontrollpunkt
 kända
 medelvärde
+modifieraren
 navigera
 nedladdning
 registrering
@@ -3783,6 +3784,7 @@ omlokaliseringar
 planta
 plantera
 platsens
+polylinje
 positionering
 predikat
 producera
@@ -4082,6 +4084,7 @@ instansiering
 internationalisering
 inträffat
 kartbok
+koder
 kolumnbredd
 kometen
 konfigurerats
@@ -4249,7 +4252,6 @@ installerades
 internet
 kakelplatta
 klisterlappar
-koder
 kodningar
 komplext
 krok
@@ -4313,6 +4315,7 @@ singel
 skalet
 skannar
 skrapa
+skrift
 släppt
 smal
 snabbfilm
@@ -4475,6 +4478,7 @@ ocklusion
 ogenomskinlig
 oigenkänt
 omgång
+ordböcker
 osignerad
 osparad
 poddradioprogram
@@ -4501,7 +4505,6 @@ skalbar
 skalbara
 skivans
 skjuvning
-skrift
 slutade
 spridningsdiagram
 spåren
@@ -4678,7 +4681,6 @@ obehandlad
 oinitierad
 ojämnhet
 operatorn
-ordböcker
 ordlistor
 otillräckliga
 overksam
@@ -4734,6 +4736,7 @@ säsong
 söksträng
 söndagen
 tabellens
+talformat
 tecknet
 tegelblock
 territorium
@@ -5057,6 +5060,7 @@ beroendepaket
 beror
 berättelser
 besegrad
+beständig
 besökt
 betala
 blandningstyp
@@ -5331,7 +5335,6 @@ belysningsmedel
 benet
 berättelsen
 beskrivningen
-beständig
 beteckning
 bevaka
 bevarande
@@ -6237,7 +6240,6 @@ markeringsläge
 maskerad
 maskinens
 matematisk
-medarbetare
 medborgare
 meddelandelista
 meddelandestorlek
@@ -6285,6 +6287,7 @@ partituret
 patchar
 percentilen
 piltangenter
+polylinjer
 polärt
 poängen
 prefix
@@ -6617,6 +6620,7 @@ hemmapp
 hexadecimala
 himmelsblå
 himmelsgudinna
+hittills
 hjältinna
 horisont
 huvudnamn
@@ -6700,9 +6704,11 @@ låsskärm
 lönn
 lösaren
 lösenordets
+makronamn
 manualen
 marginalen
 matningshastighet
+medarbetare
 meddelandetexten
 medelavstånd
 medicin
@@ -6787,6 +6793,7 @@ renderingsplats
 rest
 riktningsplatta
 rippning
+ritar
 ritytan
 roligt
 rom
@@ -6980,6 +6987,7 @@ användarnas
 användarutrymme
 användningar
 användningsfel
+apparater
 applikationens
 arbetscykel
 arbetsdag
@@ -7090,7 +7098,6 @@ evaluering
 exklusivt
 expanderar
 extramaterial
-fackla
 faktiska
 fara
 felklass
@@ -7159,9 +7166,9 @@ hanteraren
 hastighetsbegränsning
 hemskärmen
 heta
+hexadecimal
 hierarkisk
 himmelskultur
-hittills
 hjälper
 hjälten
 honnörer
@@ -7372,7 +7379,7 @@ resursbiblioteket
 revideringar
 riggning
 rimlighetskontroll
-ritar
+ritningar
 ritytor
 rollen
 rotationshastighet
@@ -7596,7 +7603,6 @@ användarprofiler
 användartillägg
 användarverifiering
 använde
-apparater
 appens
 arbetet
 aritmetisk
@@ -7731,6 +7737,7 @@ exporterat
 exportören
 extrapolera
 extrapolering
+fackla
 faller
 farlig
 faser
@@ -7836,7 +7843,6 @@ hashtabell
 hatt
 hebreiskt
 hemadress
-hexadecimal
 himlens
 hinduiska
 historisk
@@ -7997,6 +8003,7 @@ lättviktig
 lördagen
 lösningen
 mallfil
+malltaggar
 malm
 manus
 markbundna
@@ -8136,7 +8143,6 @@ resa
 resultatbild
 revisionslogg
 rigg
-ritningar
 ritningen
 rollspel
 rotnod
@@ -8931,6 +8937,7 @@ mixning
 modala
 modellerare
 modellering
+modifierarens
 modifieringar
 montenegrinsk
 mortelstöt
@@ -9993,10 +10000,3 @@ lektioner
 leverantörens
 licensinformation
 linjeattribut
-linjebredden
-linjelager
-linjesegment
-linjesymbol
-linsens
-linsförvrängning
-listas

@@ -72,7 +72,7 @@ def main():
     counts = corpus_counts(args.termbank)
     words = rank(counts, args.dictionary)
     args.output.write_text(
-        "# Svenska ordformer i översatta programtexter, 2026-12-16\n"
+        "# Svenska ordformer i översatta programtexter, 2026-12-17\n"
         "# Fallande antal förekomster. Se docs/frekvensunderlag.md.\n"
         + "\n".join(words) + "\n", encoding="utf-8",
     )
