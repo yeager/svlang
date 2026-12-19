@@ -119,11 +119,6 @@ _ANGLICISMS: dict[str, str | None] = {
     "sprite sheets": "bildark",
     "spritesheet": "bildark",
     "spritesheets": "bildark",
-    "sprit": "2D-bild",
-    "spriten": "2D-bilden",
-    "spritens": "2D-bildens",
-    "spritar": "2D-bilder",
-    "spriternas": "2D-bildernas",
     "spritebild": "2D-bild",
     "spritebilder": "2D-bilder",
     "spritebildens": "2D-bildens",
@@ -263,7 +258,7 @@ class SvengelskaChecker:
         if word in {"Sprite", "Sprite2D", "Sprite3D", "SpriteFrames",
                     "AnimatedSprite2D", "AnimatedSprite3D"}:
             return None
-        if ("sprite" in low or "sprit" in low) and not re.search(r"[a-z][A-Z]", word):
+        if "sprite" in low and not re.search(r"[a-z][A-Z]", word):
             return "sprite"
         if "tween" in low and not re.search(r"[a-z][A-Z]", word):
             if low.startswith("between"):

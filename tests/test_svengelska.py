@@ -29,6 +29,7 @@ def test_native_address_genitives_and_product_names_are_not_flagged():
     c = SvengelskaChecker()
     assert c.check("Adressens typ anges här.") == []
     assert c.check("Spritt ljus färdas genom dimman.") == []
+    assert c.check("Spritens färg påverkas av sprittillverkning.") == []
     assert c.check('Exempelutskriften är "Hello from the Godot Editor!".') == []
     assert c.check(
         "BiDI and Font Features, Accessibility Insights, Inno Setup, "
@@ -75,11 +76,11 @@ def test_plugin_is_flagged_instead_of_accepted_as_swedish():
 def test_godot_graphics_anglicisms_are_flagged_but_api_names_are_preserved():
     c = SvengelskaChecker()
     hits = c.check(
-        "Spritens rotation påverkar spritebilder och tween-sekvensen. "
+        "Spritebildens rotation påverkar spritebilder och tween-sekvensen. "
         "Använd bildark för sprite sheets."
     )
     assert {h.word.lower() for h in hits} >= {
-        "spritens", "spritebilder", "tween", "sprite sheets",
+        "spritebildens", "spritebilder", "tween", "sprite sheets",
     }
     assert c.check("Sprite2D, AnimatedSprite2D och SpriteFrames är API-namn.") == []
 

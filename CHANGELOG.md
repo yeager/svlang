@@ -4,8 +4,8 @@
 
 - Ersätt den alfabetiska utfyllnaden i frekvenslistan med uppmätta frekvenser i svenska programtexter.
 - Rätta skattefria i Folkets lexikon och tillämpa Språkrådets regel för tre lika konsonanter även på fjärresurs och dörregel. Upprepade vokaler får en separat granskningsfråga.
-
 - Lägg till 157 svenska fackord och sammansättningar i ordlistan för frekvensanalys och sammansättningar.
+- Sluta flagga den korrekta svenska ordgruppen `sprit`, `spriten`, `spritens` och `spritar` som svengelska, men fortsätt flagga `sprite` i Godot-grafiktermer.
 
 ## 0.3.5 - 2026-12-16
 
