@@ -246,6 +246,8 @@ class SvengelskaChecker:
         # Explicit extra_terms take priority over exclusions of native forms.
         if low in self._term_set:
             return low
+        if re.fullmatch(r"sprit(?:en|ens|s|er|ernas|erna)?", low):
+            return None
         if low in self._SWEDISH_FALSE_POSITIVES:
             return None
         # English ``plugin`` is not Swedish, including in lowercase Swedish
