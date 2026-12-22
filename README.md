@@ -25,12 +25,18 @@ Prova `svlang freq inställningar`. Ordet har plats 53 i den här utgåvan.
 ### Systempaket
 
 Med [Debianförrådet](https://github.com/yeager/debian-repo) aktiverat kör du
-`sudo apt install svlang`. På Fedora 44 använder du
+`sudo apt install svlang`. På Fedora 44, 45 och 46 använder du
 [RPM-förrådet](https://github.com/yeager/rpm-repo) och `sudo dnf install svlang`.
 
 Vid manuell installation från [utgåvan](https://github.com/yeager/svlang/releases/tag/v0.3.6)
-väljer du `svlang_0.3.6-2_all.deb` eller `svlang-0.3.6-3.fc44.noarch.rpm`
-och motsvarande `python3-fluent-syntax` för Fluent-filer.
+väljer du `svlang_0.3.6-2_all.deb` eller ett `svlang-*.fcNN.noarch.rpm` för din Fedora-version
+och motsvarande `python3-fluent-syntax` för samma Fedora-version.
+
+RPM byggs separat i respektive Fedora-container med systemets standard-Python.
+Förrådsfilen använder `fedora/$releasever` så att Python-ABI:er inte blandas.
+Befintliga användare behöver hämta den uppdaterade `yeager.repo` enligt
+[RPM-förrådets instruktioner](https://github.com/yeager/rpm-repo).
+Se [bygginstruktionerna](packaging/README.md).
 
 ## Funktioner
 

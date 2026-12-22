@@ -1,0 +1,54 @@
+name: Fedora RPMs
+
+on:
+  push:
+    paths: ['packaging/**', '.github/workflows/rpm.yml', 'pyproject.toml', 'src/**']
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        fedora: ['44', '45', '46']
+    container: registry.fedoraproject.org/fedora:${{ matrix.fedora }}
+    steps:
+      - name: Install build dependencies
+        run: >-
+          dnf install -y git tar gzip rpm-build python3-devel pyproject-rpm-macros
+          python3-pip python3-setuptools 'python3dist(setuptools-scm)' python3-wheel
+          python3-typing-extensions
+      - uses: actions/checkout@v4
+      - name: Build and verify with the target Fedora Python
+        run: bash packaging/build-fedora.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: svlang-fedora-${{ matrix.fedora }}
+          path: dist/fedora/${{ matrix.fedora }}/*.rpm
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: svlang-fedora-*
+          path: rpms
+          merge-multiple: true
+      - name: Attach Fedora RPMs to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$RELEASE_TAG" rpms/*.rpm --clobber
