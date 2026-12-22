@@ -8,7 +8,7 @@ version=$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", 
 top=$(mktemp -d)
 trap 'rm -rf "$top"' EXIT
 mkdir -p "$top"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
-git archive --format=tar --prefix="svlang-$version/" HEAD | gzip -n > "$top/SOURCES/svlang-$version.tar.gz"
+git -c safe.directory="$PWD" archive --format=tar --prefix="svlang-$version/" HEAD | gzip -n > "$top/SOURCES/svlang-$version.tar.gz"
 python3 -m pip download --no-deps --no-binary=:all: --no-build-isolation \
     --dest "$top/SOURCES" 'fluent.syntax==0.19.0'
 rpmbuild -ba --define "_topdir $top" packaging/python3-fluent-syntax.spec
