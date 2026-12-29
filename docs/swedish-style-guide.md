@@ -1,66 +1,34 @@
-# Svensk stilpolicy för översättningar
+# Swedish style policy for translations
 
-Den här policyn sammanfattar de regler som `svlang` använder från
-*Snabba skrivregler* och *Svenska skrivregler*. Kontrollen delas upp i
-maskinellt säkra regler och regler som kräver att granskaren bedömer
-sammanhang, genre eller betydelse.
+Use Språkrådet at Isof as the primary authority for Swedish writing rules.
+The guide covers public Swedish and software interfaces. Preserve code,
+identifiers, placeholders and source quotations.
 
-## Automatisk kontroll
+## Automatic checks
 
-- särskrivningar, vanliga stavfel samt de/dem
-- mellanslag före skiljetecken och innanför parenteser
-- tre punkter vid ellips; ett sammanhållet ellipstecken (`…`) är också möjligt
-- svenska citatteckens öppning (`”`, inte `“`)
-- stora tal med mellanslag som gruppavskiljare
-- mellanslag före procenttecken
-- tankstreck i talintervall
-- svenska decimaltecken, datumformat och talformat i `l10n-lint`
+Check punctuation spacing, Swedish quotation marks, percentages, number grouping
+and numeric ranges. An ellipsis character can replace three dots. Preserve
+source formatting where it carries technical meaning. A Crowdin prefix before
+a pipe can be metadata and should be checked before translating.
 
-## Granskningspunkter
+## Manual review
 
-Granskaren ska bedöma följande för varje relevant sträng:
+Review meaning, register, tone and terminology in context. Check capitalization
+in headings and names, compounds, abbreviations, dates, units and quotations.
+A comma before `och` can be appropriate between main clauses or around a
+parenthetical insertion. Formatting and hyphenation depend on the document type.
 
-1. Skiljetecknets funktion: punkt, frågetecken, utropstecken, komma,
-   semikolon, kolon, bindestreck, tankstreck, parentes och snedstreck. Komma före `och` kan vara korrekt mellan huvudsatser och vid parentetiska inskott. Bedöm funktionen i sammanhanget.
-2. Stor och liten bokstav i meningar, rubriker, namn, organisationer och
-   sammansättningar med namn.
-3. Samman- eller särskrivning, även nya och långa sammansättningar.
-4. Förkortningar, böjning av förkortningar och punkt/kolon i förkortningar.
-5. Tal: sifferform eller utskrivet tal, datum, tider, ordningstal, mått,
-   valutor och telefonnummer.
-6. Citat och repliker: svenska citattecken, interpunktion vid citat,
-   replikstreck och återgivning utan att förvanska innebörden.
-7. Stycken, rubriker, punktlistor, kursiv/fet stil och avstavning när
-   formatet innehåller sådan struktur.
+## Scope
 
-Översättningar innehåller ofta kod, korta etiketter och text med egen
-layout. Därför visas sammanhangsberoende regler som granskningspunkter i
-stället för automatiska fel.
+The review of *Svenska skrivregler*, fourth edition, covered chapters 1–18.
+The book also covers citations, publishing, sorting and proofreading. These
+subjects require document context and do not generally map to automatic
+checks for short interface strings. Several forms can be acceptable.
 
-## Avgränsning efter genomgång av *Svenska skrivregler*
+## Sources
 
-Hela den tillhandahållna fjärde upplagan (2017), kapitel 1–18, har granskats
-mot verktygens regler. Boken behandlar textform och texttyper (kap. 1–2), citat
-och källhänvisningar (3–4), avstavning, stavning, böjning, versaler och
-sammansättningar (5–9), förkortningar, tal, skiljetecken och symboler (10–13),
-engelska ord och texter (14), främmande tecken (15), alfabetisk sortering (16),
-teckeninmatning (17) och korrekturtecken (18).
-
-Kapitel 5, delar av 1–4 och 15–18 gäller främst längre dokument, publicering,
-referenshantering eller produktion och ger därför inte generella lintregler för
-kort UI-text. Stavning, böjning, versaler, sammansättningar, tal och tecken kan
-ge säkra automatiska kontroller när formatet och sammanhanget räcker. Bokens
-råd om kommatering, lånord, ordval, citat och textform kräver ofta bedömning.
-Förordet framhåller också att råden gäller normalfall och att alternativ och
-särskilda omständigheter kan motivera andra val. Reglerna här ska därför ses
-som säkra kontroller och granskningsstöd, inte som en fullständig maskinell
-implementering av boken.
-
-## Källor
-
-- Isof/Språkrådet, [Frågelådan: Hur ska man kommatera?](https://frageladan.isof.se/faqs/30975).
-- Isof/Språkrådet, [Frågelådan: Kan man ha kommatecken före och?](https://frageladan.isof.se/faqs/22623).
-- Isof/Språkrådet, [Hur ska man använda skiljetecken som punkt, kolon, semikolon, komma och tankstreck i löptext?](https://frageladan.isof.se/faqs/26862).
-- Isof, *Snabba skrivregler – i skolan och på jobbet* (2024).
-- Ola Karlsson, *Svenska skrivregler*, fjärde upplagan (2017), kapitel 1–18;
-  genomgången mot den EPUB som tillhandahölls för verktygsgranskningen.
+- Isof, [How should commas be used?](https://frageladan.isof.se/faqs/30975)
+- Isof, [Can a comma precede och?](https://frageladan.isof.se/faqs/22623)
+- Isof, [Punctuation in running text](https://frageladan.isof.se/faqs/26862)
+- Isof, *Snabba skrivregler* (2024)
+- Ola Karlsson, *Svenska skrivregler*, fourth edition (2017)

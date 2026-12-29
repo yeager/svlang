@@ -1,11 +1,11 @@
 # Changelog
 
-## Ej utgivet
+## Unreleased
 
-- Ersätt den alfabetiska utfyllnaden i frekvenslistan med uppmätta frekvenser i svenska programtexter.
-- Rätta skattefria i Folkets lexikon och tillämpa Språkrådets regel för tre lika konsonanter även på fjärresurs och dörregel. Upprepade vokaler får en separat granskningsfråga.
-- Lägg till 157 svenska fackord och sammansättningar i ordlistan för frekvensanalys och sammansättningar.
-- Sluta flagga den korrekta svenska ordgruppen `sprit`, `spriten`, `spritens` och `spritar` som svengelska, men fortsätt flagga `sprite` i Godot-grafiktermer.
+- Replace alphabetical frequency list padding with measured frequencies in Swedish software text.
+- Correct skattefria in Folkets lexikon and apply Språkrådet's three consonant rule to fjärresurs and dörregel. Review repeated vowels separately.
+- Add 157 Swedish technical terms and compounds for frequency and compound analysis.
+- Accept sprit, spriten, spritens and spritar in Swedish while continuing to flag sprite in Godot graphics terminology.
 
 ## 0.3.5 - 2026-12-16
 
@@ -16,7 +16,7 @@
 
 ## 0.3.4 - 2026-12-11
 
-- Förtydliga README med installations-, CLI- och synonymdokumentation.
+- Clarify installation, CLI and synonym documentation in the README.
 
 ## 0.3.3 - 2026-12-11
 
@@ -45,16 +45,16 @@
 ## 0.3.0 - 2026-11-16
 
 - Exempt mixed-case technical names with uppercase acronyms, such as `PPPoE`, from the three-identical-consonant warning; add regression coverage.
-- Läser svenska målsträngar ur TypeScript-översättningsobjekt,
-  översättningsanrop och synlig TSX-text.
-- Skiljer TypeScript från Qt Linguist-filer med ändelsen `.ts` och granskar
-  Qt-katalogernas översättningar i stället för XML-strukturen.
+- Read Swedish target strings from TypeScript translation objects,
+  translation calls and visible TSX text.
+- Distinguish TypeScript from Qt Linguist files with the `.ts` extension and review
+  Qt translations instead of XML structure.
 
 ## 0.2.24 - 2026-11-09
 
-- Respektera att interpunktionskontrollen är valfri i CLI:t.
-- Undanta källstyrd maskinsyntax som `%s : %s` och `A : -A` från svenska
-  kolonregler, utan att dölja felaktiga kolon i vanlig text.
+- Respect the optional punctuation check in the CLI.
+- Exclude source-defined machine syntax such as `%s : %s` and `A : -A` from Swedish
+  colon rules while still checking prose.
 
 ## 0.2.23 - 2026-10-29
 

@@ -1,15 +1,25 @@
-# Frekvenser i svenska programtexter
+# Frequency data for Swedish software text
 
-Listan för 2026-12-17 mäter hur ofta svenska ordformer förekommer i [Swedish FOSS Terminology](https://github.com/yeager/swedish-foss-terminology). Den beskriver språkbruk i program och översatta gränssnitt. Rangordningen kan skilja sig från allmän svenska.
+The December 17, 2026 list measures how often Swedish word forms appear in
+[Swedish FOSS Terminology](https://github.com/yeager/swedish-foss-terminology).
+It describes translated software interfaces. Rankings can differ from general Swedish.
 
-Underlaget består av 325 973 rader i termbank-flat.csv och 110 358 projektposter i reviewed/data. Exakt lika måltexter räknas en gång efter maskning av bland annat kod, länkar och platshållare samt normalisering av skiftläge. Identiska käll- och måltexter räknas inte. Ord som också förekommer i källan sorteras bort för att minska inslaget av oöversatta ord. Det kan även utesluta svenska ord med samma stavning som i källtexten.
+The snapshot used 325,973 rows in `termbank-flat.csv` and 110,358 project
+entries in `reviewed/data`. Identical target texts count once after masking
+code, links and placeholders and normalizing case. Identical source and target
+texts are excluded. Words also found in the source are excluded to reduce
+untranslated words, which can also exclude valid Swedish words spelled alike.
 
-Skriptet räknar förekomster per ordform. Det hoppar över bland annat akronymer och tre lika bokstäver i följd. Ordformerna kontrolleras med projektets svenska Hunspell-ordlista utan användarordlista. De 10 000 vanligaste godtagna formerna sparas, med Unicode-ordning vid lika antal. Resultatet visar en relativ placering. Stavning och ordval behöver fortfarande bedömas i sitt sammanhang.
+The script counts word forms, skips acronyms and three identical consecutive
+letters, and checks forms against the Swedish Hunspell dictionary without a
+personal dictionary. It saves the 10,000 most frequent accepted forms, breaking
+ties by Unicode order. Rank alone does not establish spelling or suitability.
 
-För att återskapa listan från syskonkatalogerna för den här granskningen kör du följande från svlang.
+To reproduce the snapshot with the repositories checked out next to svlang, run
 
 ```sh
 python3 scripts/build_review_frequency.py ../swedish-foss-terminology ../hunspell-sv/sv_SE
 ```
 
-Svenska FOSS-översättningsgemenskapen och Daniel Nylander står bakom termbanken. Se termbankens källhänvisningar och [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The Swedish FOSS translation community and Daniel Nylander maintain the term
+bank. See its source references and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
