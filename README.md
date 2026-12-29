@@ -1,6 +1,6 @@
 # svlang
 
-[![Version](https://img.shields.io/badge/version-0.3.6-blue)](https://github.com/yeager/svlang/releases/tag/v0.3.6)
+[![Version](https://img.shields.io/badge/version-0.3.7-blue)](https://github.com/yeager/svlang/releases/tag/v0.3.7)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Python](https://img.shields.io/badge/python-3.10+-blue)
 
@@ -10,6 +10,10 @@ svlang är ett kommandoradsverktyg för svensk språkgranskning i
 översättningsflöden. Det erbjuder ordkontroll, frekvensuppslag, skrivregler och
 heuristisk kontroll av hur naturlig en mening verkar. Verktyget ger snabb
 återkoppling, men ersätter inte språkgranskning i sitt sammanhang.
+
+## [Release 0.3.7](https://github.com/yeager/svlang/releases/tag/v0.3.7) · December 29, 2026
+
+Avoid false anglicism warnings for sprit. Build Fedora packages separately for versions 44, 45 and 46.
 
 ## [Utgåva 0.3.6](https://github.com/yeager/svlang/releases/tag/v0.3.6) · 17 december 2026
 

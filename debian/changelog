@@ -1,3 +1,9 @@
+svlang (0.3.7-1) unstable; urgency=medium
+
+  * Avoid flagging the Swedish word sprit as an anglicism. Build Fedora packages separately for versions 44, 45 and 46 and adapt the build environment.
+
+ -- Daniel Nylander <daniel@danielnylander.se>  Tue, 29 Dec 2026 09:32:51 +0000
+
 svlang (0.3.6-1) unstable; urgency=medium
 
   * Uppdaterade frekvensdata från granskade svenska översättningar och förbättrad granskning av upprepade bokstäver.
