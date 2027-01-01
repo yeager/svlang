@@ -1,5 +1,6 @@
-svlang (0.3.7-1) unstable; urgency=medium
+svlang (0.3.7-2) unstable; urgency=medium
 
+  * Install the Python module in dist-packages and restore the versioned python3-svlang provider.
   * Avoid flagging the Swedish word sprit as an anglicism. Build Fedora packages separately for versions 44, 45 and 46 and adapt the build environment.
 
  -- Daniel Nylander <daniel@danielnylander.se>  Tue, 29 Dec 2026 09:32:51 +0000
