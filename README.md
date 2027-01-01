@@ -1,6 +1,6 @@
 # svlang
 
-[![Version](https://img.shields.io/badge/version-0.3.7-blue)](https://github.com/yeager/svlang/releases/tag/v0.3.7)
+[![Version](https://img.shields.io/badge/version-0.3.8-blue)](https://github.com/yeager/svlang/releases/tag/v0.3.8)
 
 ## Overview
 
@@ -83,6 +83,12 @@ See the [frequency data](docs/frekvensunderlag.md) and
 
 Clone the repository and install it with `python -m pip install -e .`.
 See [packaging](packaging/README.md) for system package builds.
+
+## Release 0.3.8
+
+The Debian package installs the Python module in dist-packages and provides
+`python3-svlang` for Ordverk. Fedora packages are built separately for Fedora
+44, 45 and 46. See the [release](https://github.com/yeager/svlang/releases/tag/v0.3.8).
 
 ## Release 0.3.7
 

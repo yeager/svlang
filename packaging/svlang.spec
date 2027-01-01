@@ -1,6 +1,6 @@
 Name:           svlang
 Version:        %{svlang_version}
-Release:        4%{?dist}
+Release:        1%{?dist}
 Summary:        Swedish language checks for translators
 License:        MIT
 URL:            https://github.com/yeager/svlang

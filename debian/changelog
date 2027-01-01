@@ -1,3 +1,10 @@
+svlang (0.3.8-1) unstable; urgency=medium
+
+  * Correct the Debian Python module installation and versioned provider for Ordverk.
+  * Build separate Fedora RPMs for Fedora 44, 45 and 46.
+
+ -- Daniel Nylander <daniel@danielnylander.se>  Fri, 01 Jan 2027 05:57:02 +0000
+
 svlang (0.3.7-2) unstable; urgency=medium
 
   * Install the Python module in dist-packages and restore the versioned python3-svlang provider.
